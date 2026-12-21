@@ -29,7 +29,7 @@
     header {
       background: linear-gradient(135deg, #3e2723, #6d1b1b);
       color: #fdf6e3;
-      padding: 2rem 1.2rem;
+      padding: 1.8rem 1.2rem 1.4rem;
       text-align: center;
       border-bottom: 4px solid var(--accent-gold);
     }
@@ -43,8 +43,31 @@
       border-radius: 99px;
       margin-bottom: 0.5rem;
     }
-    header h1 { font-size: 1.7rem; margin-bottom: 0.3rem; }
+    header h1 { font-size: 1.65rem; margin-bottom: 0.3rem; }
     header p { font-size: 1rem; opacity: 0.9; }
+
+    /* Global Progress Dashboard */
+    .progress-dashboard {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .stat-pill span {
+      color: #ffd54f;
+      font-size: 1.05rem;
+      margin: 0 2px;
+    }
 
     .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
@@ -87,6 +110,35 @@
       box-shadow: 0 3px 10px rgba(44, 36, 27, 0.06);
     }
 
+    /* Banner Progress inside section */
+    .section-score-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .progress-bar-bg {
+      width: 200px;
+      height: 12px;
+      background: #c8e6c9;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #2e7d32;
+      transition: width 0.3s ease;
+    }
+
     /* Controls bar */
     .controls-bar {
       display: flex;
@@ -115,6 +167,7 @@
     .btn-secondary { background: #6b5b49; }
     .btn-crimson { background: var(--accent-crimson); }
     .btn-green { background: var(--accent-green); }
+    .btn-gold { background: var(--accent-gold); }
     .btn-sm { padding: 6px 10px; font-size: 0.85rem; }
 
     select {
@@ -127,21 +180,54 @@
 
     /* Reading Article */
     .article-p {
-      margin-bottom: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border-color);
       font-size: 1.08rem;
       line-height: 1.85;
+    }
+    .article-p:last-child { border-bottom: none; }
+    .article-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .article-zh {
       display: none;
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-top: 6px;
-      padding: 8px 12px;
+      margin-top: 10px;
+      padding: 10px 14px;
       background: #f2ead9;
-      border-left: 3px solid var(--accent-gold);
+      border-left: 4px solid var(--accent-gold);
       border-radius: 0 8px 8px 0;
     }
     .article-zh.show { display: block; }
+
+    .article-analysis {
+      display: none;
+      font-size: 0.93rem;
+      color: #2c3e50;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #eef5fb;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+    }
+    .article-analysis.show { display: block; }
+    .article-analysis h4 {
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+    .article-analysis ul {
+      padding-left: 18px;
+    }
+    .article-analysis li {
+      margin-bottom: 6px;
+    }
+
     .vocab-link {
       border-bottom: 2px dotted var(--accent-crimson);
       color: var(--accent-crimson);
@@ -158,6 +244,11 @@
       padding: 16px;
       margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: border-color 0.2s;
+    }
+    .vocab-card.passed {
+      border: 2px solid #2d6a4f;
+      background: #f9fffb;
     }
     .vocab-header {
       display: flex;
@@ -176,6 +267,16 @@
       padding: 2px 8px;
       border-radius: 6px;
       font-weight: 600;
+    }
+    .passed-badge {
+      display: inline-block;
+      background: #2d6a4f;
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: bold;
+      margin-left: 6px;
     }
     .vocab-example {
       background: #f8f3e8;
@@ -198,6 +299,7 @@
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
       margin-bottom: 10px;
       font-size: 0.88rem;
     }
@@ -263,7 +365,17 @@
     .score-low { background: #b91c1c; }
 
     /* Grammar & Quiz */
-    .quiz-item { margin-bottom: 20px; }
+    .quiz-item {
+      margin-bottom: 20px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .quiz-item.passed {
+      border: 2px solid #2d6a4f;
+      background: #f9fffb;
+    }
     .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .word-chip {
       background: #fff;
@@ -327,11 +439,16 @@
   <span class="badge">Enjoy English • 11/17 Unit 7 • Art 藝術饗宴</span>
   <h1>The Strange Animal Paintings of the Middle Ages</h1>
   <p>中世紀奇異動物畫：怪得有趣</p>
+
+  <div class="progress-dashboard">
+    <div class="stat-pill">🎤 發音檢定通過：<span id="globalVocabPass">0</span> / <span id="globalVocabTotal">22</span> 題</div>
+    <div class="stat-pill">✏️ 重組句子通過：<span id="globalQuizPass">0</span> / <span id="globalQuizTotal">3</span> 題</div>
+  </div>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('reading', this)">📖 文章精讀</button>
+    <button class="tab-btn active" onclick="switchTab('reading', this)">📖 文章精讀與解析</button>
     <button class="tab-btn" onclick="switchTab('vocab', this)">🎤 單字與發音檢測</button>
     <button class="tab-btn" onclick="switchTab('grammar', this)">💡 文法重點小教室</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">✏️ 小試身手</button>
@@ -352,6 +469,7 @@
           </select>
         </label>
         <button class="btn btn-crimson" onclick="toggleAllZh()">顯示/隱藏中文翻譯</button>
+        <button class="btn btn-gold" onclick="toggleAllAnalysis()">顯示/隱藏全部課文解析</button>
       </div>
 
       <div id="articleContainer"></div>
@@ -360,9 +478,17 @@
 
   <!-- Vocab Section -->
   <section id="vocab" class="section">
-    <div class="browser-tip">
-      💡 <strong>收音小提示：</strong> 建議使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 開啟。按下「錄音檢測」後，請觀察<strong>即時音量條</strong>是否有波動；若單唸單字常聽不清楚，可切換為 <strong>「唸整句例句」</strong> 模式，辨識準確度會高出非常多！
+    <div class="section-score-banner">
+      <div>🏆 發音檢定進度（準確度達 <strong>70%</strong> 即通過）：已通過 <span id="vocabPassCount">0</span> / <span id="vocabTotalCount">22</span> 題</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="vocabProgressBar"></div>
+      </div>
     </div>
+
+    <div class="browser-tip">
+      💡 <strong>收音小提示：</strong> 建議使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 開啟。若單唸單字常聽不清楚，可切換為 <strong>「唸整句例句」</strong> 模式，辨識準確度會高出非常多！
+    </div>
+
     <div class="controls-bar" style="border:none;">
       <button class="tab-btn active" onclick="filterVocab('all', this)">全部單字</button>
       <button class="tab-btn" onclick="filterVocab('key', this)">必學單字片語</button>
@@ -408,6 +534,13 @@
   <!-- Quiz Section -->
   <section id="quiz" class="section">
     <div class="card">
+      <div class="section-score-banner">
+        <div>✅ 重組句子進度：已通過 <span id="quizPassCount">0</span> / <span id="quizTotalCount">3</span> 題</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="quizProgressBar"></div>
+        </div>
+      </div>
+
       <h2 style="color:var(--accent-crimson); margin-bottom:6px;">Challenge Yourself 寫寫看吧！</h2>
       <p style="color:var(--text-muted); margin-bottom:18px;">請點擊下方字卡，將字詞組合成正確通順的句子。</p>
       <div id="quizContainer"></div>
@@ -429,17 +562,36 @@ const articleParagraphs = [
   {
     en: `<span class="vocab-link" onclick="openWord('medieval')">Medieval</span> paintings of animals have recently <span class="vocab-link" onclick="openWord('go viral')">gone viral</span> on social media because many of the <span class="vocab-link" onclick="openWord('creature')">creatures</span> look just like modern internet <span class="vocab-link" onclick="openWord('meme')">memes</span>. In these pictures, the animals do strange things, have <span class="vocab-link" onclick="openWord('odd')">odd</span> bodies, and even <span class="vocab-link" onclick="openWord('possess')">possess</span> human-like faces. For example, some paintings show a snail fighting a <span class="vocab-link" onclick="openWord('knight')">knight</span>, elephants with <span class="vocab-link" onclick="openWord('trumpet')">trumpet</span>-like noses, and a cat with an evil-looking expression. <span class="vocab-link" onclick="openWord('at first glance')">At first glance</span>, these animals seem so wrong that many people <span class="vocab-link" onclick="openWord('cannot help')">cannot help</span> laughing.`,
     plainEn: "Medieval paintings of animals have recently gone viral on social media because many of the creatures look just like modern internet memes. In these pictures, the animals do strange things, have odd bodies, and even possess human-like faces. For example, some paintings show a snail fighting a knight, elephants with trumpet-like noses, and a cat with an evil-looking expression. At first glance, these animals seem so wrong that many people cannot help laughing.",
-    zh: "中世紀的動物畫作最近在社群媒體上爆紅，因為畫中許多生物看起來就像現代的網路迷因。在這些畫裡，動物做著奇怪的事、有著怪異的身體，甚至擁有像人類一樣的臉。例如，有些畫作呈現蝸牛大戰騎士、有著像喇叭一樣鼻子的大象，還有一隻表情邪惡的貓。乍看之下，這些動物看起來太不對勁了，讓許多人忍不住發笑。"
+    zh: "中世紀的動物畫作最近在社群媒體上爆紅，因為畫中許多生物看起來就像現代的網路迷因。在這些畫裡，動物做著奇怪的事、有著怪異的身體，甚至擁有像人類一樣的臉。例如，有些畫作呈現蝸牛大戰騎士、有著像喇叭一樣鼻子的大象，還有一隻表情邪惡的貓。乍看之下，這些動物看起來太不對勁了，讓許多人忍不住發笑。",
+    analysis: [
+      "<strong>have recently gone viral</strong>：使用現在完成式（<code>have + p.p.</code>），表示中世紀畫作「最近已經爆紅」，強調對現在的影響。",
+      "<strong>look just like + N</strong>：表示「看起來簡直像……」，此處用 <code>just</code> 加強語氣。",
+      "<strong>a snail fighting a knight</strong>：名詞後的 <code>fighting</code> 為現在分詞片語，用來主動修飾前面的 <code>a snail</code>，等於 <code>which is fighting a knight</code>。",
+      "<strong>human-like / trumpet-like / evil-looking</strong>：這三個皆為「複合形容詞」，<code>N-like</code> 表「像……一樣的」；<code>Adj.-V-ing</code> 表「看起來……的」。",
+      "<strong>seem so wrong that many people cannot help laughing</strong>：結合本課核心句型 <code>so + Adj. + that + 子句</code>（如此……以致於……）與片語 <code>cannot help + V-ing</code>（忍不住做……）。"
+    ]
   },
   {
     en: `In fact, these artists were not bad at drawing. <span class="vocab-link" onclick="openWord('scholar')">Scholars</span> <span class="vocab-link" onclick="openWord('point out')">pointed out that</span> medieval art focused more on <span class="vocab-link" onclick="openWord('religious')">religious</span> meanings and <span class="vocab-link" onclick="openWord('symbol')">symbols</span> than on <span class="vocab-link" onclick="openWord('realism')">realism</span>. In addition, during the Middle Ages, most painters had never seen the animals they were asked to draw. Some wild animals lived in <span class="vocab-link" onclick="openWord('distant')">distant</span> lands, and most people had little opportunity to travel at that time. As a result, artists had to rely on their <span class="vocab-link" onclick="openWord('imagination')">imagination</span>. They <span class="vocab-link" onclick="openWord('base on')">based</span> their paintings on <span class="vocab-link" onclick="openWord('traveler')">travelers'</span> stories, old books, copied <span class="vocab-link" onclick="openWord('manuscript')">manuscripts</span>, and religious texts.`,
     plainEn: "In fact, these artists were not bad at drawing. Scholars pointed out that medieval art focused more on religious meanings and symbols than on realism. In addition, during the Middle Ages, most painters had never seen the animals they were asked to draw. Some wild animals lived in distant lands, and most people had little opportunity to travel at that time. As a result, artists had to rely on their imagination. They based their paintings on travelers' stories, old books, copied manuscripts, and religious texts.",
-    zh: "事實上，這些藝術家並不是不擅長畫畫。學者指出，中世紀藝術更著重於宗教意義與象徵，而非寫實。此外，在中世紀時期，大多數畫家從未親眼見過他們被要求繪製的動物。有些野生動物生活在遙遠的國度，而當時大多數人幾乎沒有機會旅行。因此，藝術家必須依賴他們的想像力。他們根據旅行者的故事、古書、抄寫的手稿與宗教經典來作畫。"
+    zh: "事實上，這些藝術家並不是不擅長畫畫。學者指出，中世紀藝術更著重於宗教意義與象徵，而非寫實。此外，在中世紀時期，大多數畫家從未親眼見過他們被要求繪製的動物。有些野生動物生活在遙遠的國度，而當時大多數人幾乎沒有機會旅行。因此，藝術家必須依賴他們的想像力。他們根據旅行者的故事、古書、抄寫的手稿與宗教經典來作畫。",
+    analysis: [
+      "<strong>be bad at + N / V-ing</strong>：「不擅長……」，反義詞為 <code>be good at</code>。",
+      "<strong>focus more on A than on B</strong>：「著重於 A 勝過於 B」，說明中世紀藝術重視宗教象徵而非寫實。",
+      "<strong>had never seen... they were asked to draw</strong>：使用過去完成式（<code>had + p.p.</code>），強調在「被要求作畫」這個過去時間點之前，畫家「從未見過」那些動物。<code>they were asked to draw</code> 省略了關係代名詞 <code>that / which</code>。",
+      "<strong>had little opportunity to travel</strong>：<code>little</code> 修飾不可數名詞，帶「幾乎沒有（否定）」的語氣，與 <code>a little</code>（有一點）不同。",
+      "<strong>As a result, ... / rely on... / base A on B</strong>：<code>As a result</code> 引導因果關係；<code>rely on</code> 表「依賴」；<code>base A on B</code> 表「以 B 為 A 的基礎」。"
+    ]
   },
   {
     en: `People find these paintings funny because their style is very different from today's <span class="vocab-link" onclick="openWord('visual')">visual</span> standards. However, these strange animal drawings also reveal how medieval people understood the world through <span class="vocab-link" onclick="openWord('vivid')">vivid</span> imaginations, limited information, and cultural beliefs.`,
     plainEn: "People find these paintings funny because their style is very different from today's visual standards. However, these strange animal drawings also reveal how medieval people understood the world through vivid imaginations, limited information, and cultural beliefs.",
-    zh: "人們覺得這些畫作很有趣，因為它們的風格與現今的視覺標準大不相同。然而，這些奇異的動物畫也揭示了中世紀的人們是如何透過生動的想像力、有限的資訊與文化信仰來理解世界的。"
+    zh: "人們覺得這些畫作很有趣，因為它們的風格與現今的視覺標準大不相同。然而，這些奇異的動物畫也揭示了中世紀的人們是如何透過生動的想像力、有限的資訊與文化信仰來理解世界的。",
+    analysis: [
+      "<strong>find + O + OC (Adj.)</strong>：<code>find these paintings funny</code> 為「覺得某物……」，<code>funny</code> 為形容詞作受詞補語。",
+      "<strong>be different from...</strong>：「與……不同」，注意介系詞固定搭配 <code>from</code>。",
+      "<strong>reveal how medieval people understood the world</strong>：<code>how</code> 引導間接問句（名詞子句）作 <code>reveal</code>（揭示）的受詞，注意間接問句須用「直述句語序」（主詞 + 動詞）。"
+    ]
   }
 ];
 
@@ -493,22 +645,53 @@ const quizData = [
   }
 ];
 
+// ================= PROGRESS TRACKING =================
+const passedVocab = new Set();
+const passedQuizzes = new Set();
+
+function updateProgressUI() {
+  const vPass = passedVocab.size;
+  const vTotal = vocabData.length;
+  const qPass = passedQuizzes.size;
+  const qTotal = quizData.length;
+
+  document.getElementById('globalVocabPass').textContent = vPass;
+  document.getElementById('globalVocabTotal').textContent = vTotal;
+  document.getElementById('vocabPassCount').textContent = vPass;
+  document.getElementById('vocabTotalCount').textContent = vTotal;
+  document.getElementById('vocabProgressBar').style.width = Math.round((vPass / vTotal) * 100) + '%';
+
+  document.getElementById('globalQuizPass').textContent = qPass;
+  document.getElementById('globalQuizTotal').textContent = qTotal;
+  document.getElementById('quizPassCount').textContent = qPass;
+  document.getElementById('quizTotalCount').textContent = qTotal;
+  document.getElementById('quizProgressBar').style.width = Math.round((qPass / qTotal) * 100) + '%';
+}
+
 // ================= RENDERING =================
 function renderArticle() {
   const container = document.getElementById('articleContainer');
   container.innerHTML = articleParagraphs.map((p, idx) => `
     <div class="article-p">
-      <div>
-        ${p.en}
-        <button class="btn btn-sm" style="margin-left:6px; padding:2px 8px;" onclick="speakText(\`${p.plainEn}\`)">🔊 朗讀本段</button>
+      <div>${p.en}</div>
+      <div class="article-actions">
+        <button class="btn btn-sm" onclick="speakText(\`${p.plainEn}\`)">🔊 朗讀本段</button>
+        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('zh-${idx}').classList.toggle('show')">中文翻譯</button>
+        <button class="btn btn-sm btn-gold" onclick="document.getElementById('ana-${idx}').classList.toggle('show')">📖 課文解析</button>
       </div>
       <div class="article-zh" id="zh-${idx}">${p.zh}</div>
+      <div class="article-analysis" id="ana-${idx}">
+        <h4>📖 第 ${idx + 1} 段 課文解析與句型重點</h4>
+        <ul>
+          ${p.analysis.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      </div>
     </div>
   `).join('');
 }
 
 let currentFilter = 'all';
-const practiceModes = {}; // id -> 'word' | 'sentence'
+const practiceModes = {};
 
 function renderVocab(filter = 'all') {
   currentFilter = filter;
@@ -517,14 +700,16 @@ function renderVocab(filter = 'all') {
 
   container.innerHTML = list.map(v => {
     const mode = practiceModes[v.id] || 'word';
+    const isPassed = passedVocab.has(v.id);
     const catName = { key: '必學單字', dict: '中世紀小字典', adv: '進階補給', plus: 'Enjoy Plus' }[v.cat];
     return `
-      <div class="vocab-card" id="card-${v.id}">
+      <div class="vocab-card ${isPassed ? 'passed' : ''}" id="card-${v.id}">
         <div class="vocab-header">
           <div>
             <span class="vocab-word">${v.word}</span>
             <span class="vocab-phonetic">${v.phonetic}</span>
             <span style="margin-left:6px; color:#555; font-size:0.9rem;">${v.pos} ${v.meaning}</span>
+            ${isPassed ? '<span class="passed-badge">✅ 已通過檢定</span>' : ''}
           </div>
           <span class="vocab-tag">${catName}</span>
         </div>
@@ -539,7 +724,7 @@ function renderVocab(filter = 'all') {
           <div class="mode-switch">
             <span><strong>練習模式：</strong></span>
             <button class="mode-btn ${mode === 'word' ? 'active' : ''}" onclick="setPracticeMode('${v.id}', 'word')">只唸單字 (${v.word})</button>
-            <button class="mode-btn ${mode === 'sentence' ? 'active' : ''}" onclick="setPracticeMode('${v.id}', 'sentence')">唸整句例句（推薦，辨識率更高）</button>
+            <button class="mode-btn ${mode === 'sentence' ? 'active' : ''}" onclick="setPracticeMode('${v.id}', 'sentence')">唸整句例句（推薦）</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-sm" onclick="speakText(\`${v.word}\`)">🔊 聽單字發音</button>
@@ -582,7 +767,15 @@ function switchTab(id, btn) {
 }
 
 function toggleAllZh() {
-  document.querySelectorAll('.article-zh').forEach(el => el.classList.toggle('show'));
+  const els = document.querySelectorAll('.article-zh');
+  const anyHidden = Array.from(els).some(el => !el.classList.contains('show'));
+  els.forEach(el => el.classList.toggle('show', anyHidden));
+}
+
+function toggleAllAnalysis() {
+  const els = document.querySelectorAll('.article-analysis');
+  const anyHidden = Array.from(els).some(el => !el.classList.contains('show'));
+  els.forEach(el => el.classList.toggle('show', anyHidden));
 }
 
 function speakText(text) {
@@ -686,7 +879,6 @@ async function startPronunciation(id) {
   recBtn.disabled = true;
   recBtn.textContent = '⏳ 收音中...';
 
-  // Start microphone stream for volume meter & audio playback
   let mediaRecorder = null;
   let chunks = [];
   try {
@@ -726,7 +918,6 @@ async function startPronunciation(id) {
     return;
   }
 
-  // Start Speech Recognition with maxAlternatives = 5
   const recognition = new SpeechRecognition();
   recognition.lang = 'en-US';
   recognition.interimResults = false;
@@ -748,8 +939,18 @@ async function startPronunciation(id) {
       }
     }
 
-    const badgeClass = bestScore >= 80 ? 'score-high' : (bestScore >= 55 ? 'score-mid' : 'score-low');
-    const feedback = bestScore >= 80 ? '太棒了！發音非常清楚準確！' : (bestScore >= 55 ? '不錯喔！再試一次讓咬字更清晰。' : '沒關係，可以先聽範讀再試一次，或切換成「唸整句例句」模式。');
+    const isPass = bestScore >= 70;
+    if (isPass) {
+      passedVocab.add(id);
+      updateProgressUI();
+      const card = document.getElementById(`card-${id}`);
+      if (card) card.classList.add('passed');
+    }
+
+    const badgeClass = bestScore >= 80 ? 'score-high' : (bestScore >= 70 ? 'score-mid' : 'score-low');
+    const feedback = isPass
+      ? `🎉 <strong>通過檢定！</strong>（目前共通過 ${passedVocab.size} / ${vocabData.length} 題）`
+      : '尚未達標（需 70% 以上），可以先聽範讀再試一次，或切換成「唸整句例句」模式。';
 
     resBox.innerHTML = `
       <div>準確度：<span class="score-badge ${badgeClass}">${bestScore}%</span> ${feedback}</div>
@@ -787,11 +988,14 @@ const quizAnswers = quizData.map(() => []);
 function renderQuiz() {
   const container = document.getElementById('quizContainer');
   container.innerHTML = quizData.map((q, idx) => `
-    <div class="quiz-item">
-      <div style="font-weight:600; margin-bottom:6px;">${q.prefix} _____ ${q.suffix}</div>
+    <div class="quiz-item" id="qitem-${idx}">
+      <div style="font-weight:600; margin-bottom:6px;">
+        ${q.prefix} _____ ${q.suffix}
+        <span id="qbadge-${idx}"></span>
+      </div>
       <div class="answer-area" id="ans-${idx}"></div>
       <div class="word-bank" id="bank-${idx}">
-        ${q.words.map((w, wi) => `<button class="word-chip" onclick="pickWord(${idx}, '${w.replace(/'/g, "\\'")}', this)">${w}</button>`).join('')}
+        ${q.words.map(w => `<button class="word-chip" onclick="pickWord(${idx}, '${w.replace(/'/g, "\\'")}', this)">${w}</button>`).join('')}
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-sm btn-green" onclick="checkQuiz(${idx})">檢查答案</button>
@@ -818,9 +1022,16 @@ function resetQuiz(idx) {
 function checkQuiz(idx) {
   const userAns = quizAnswers[idx].join(' ');
   const fb = document.getElementById(`qfb-${idx}`);
+  const item = document.getElementById(`qitem-${idx}`);
+  const badge = document.getElementById(`qbadge-${idx}`);
+
   if (userAns === quizData[idx].answer) {
+    passedQuizzes.add(idx);
+    updateProgressUI();
+    item.classList.add('passed');
+    badge.innerHTML = '<span class="passed-badge">✅ 已通過</span>';
     fb.style.color = '#2d6a4f';
-    fb.innerHTML = '✅ 答對了！完整句子：' + quizData[idx].prefix + ' <strong>' + quizData[idx].answer + '</strong> ' + quizData[idx].suffix;
+    fb.innerHTML = `✅ 答對了！目前重組句子共通過 <strong>${passedQuizzes.size} / ${quizData.length}</strong> 題。`;
   } else {
     fb.style.color = '#b91c1c';
     fb.innerHTML = '❌ 再試試看喔！目前的順序是：' + (userAns || '（尚未選擇）');
@@ -831,6 +1042,7 @@ function checkQuiz(idx) {
 renderArticle();
 renderVocab('all');
 renderQuiz();
+updateProgressUI();
 </script>
 </body>
 </html>
