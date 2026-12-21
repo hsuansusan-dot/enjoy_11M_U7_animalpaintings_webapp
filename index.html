@@ -1,1009 +1,836 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enjoy English Unit 7｜中世紀奇異動物畫：怪得有趣</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            parchment: '#FAF6EE',
-            parchmentDark: '#EFE8D8',
-            ink: '#2C221E',
-            inkLight: '#5C4E46',
-            royal: '#2B4C7E',
-            royalDark: '#1E365B',
-            crimson: '#8B3A3A',
-            gold: '#C5A059',
-            goldLight: '#E6CE96',
-          },
-          fontFamily: {
-            display: ['Cinzel', 'Noto Serif TC', 'serif'],
-            serifTC: ['Noto Serif TC', 'serif'],
-            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-          },
-          boxShadow: {
-            manuscript: '0 4px 20px rgba(44, 34, 30, 0.08)',
-            card: '0 2px 12px rgba(44, 34, 30, 0.06)',
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enjoy English | 中世紀奇異動物畫：怪得有趣</title>
   <style>
+    :root {
+      --bg-parchment: #f7f1e3;
+      --bg-card: #fffdf8;
+      --text-main: #2c241b;
+      --text-muted: #6b5b49;
+      --accent-crimson: #8e2420;
+      --accent-gold: #b8860b;
+      --accent-blue: #2e5a88;
+      --accent-green: #2d6a4f;
+      --border-color: #dfd3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #FAF6EE;
-      color: #2C221E;
-      background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 1px);
-      background-size: 24px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 60px;
     }
 
-    /* 中世紀首字放大 (Drop Cap) */
-    .drop-cap::first-letter {
-      font-family: 'Cinzel', serif;
-      float: left;
-      font-size: 3.6rem;
-      line-height: 0.85;
-      padding-right: 0.55rem;
-      padding-top: 0.25rem;
-      color: #8B3A3A;
-      font-weight: 700;
-      text-shadow: 1px 1px 0px rgba(197, 160, 89, 0.4);
+    header {
+      background: linear-gradient(135deg, #3e2723, #6d1b1b);
+      color: #fdf6e3;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent-gold);
     }
+    header .badge {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-bottom: 0.5rem;
+    }
+    header h1 { font-size: 1.7rem; margin-bottom: 0.3rem; }
+    header p { font-size: 1rem; opacity: 0.9; }
 
-    /* 可點擊單字底線樣式 */
-    .vocab-highlight {
-      border-bottom: 2px dashed #C5A059;
-      background-color: rgba(197, 160, 89, 0.12);
-      padding: 0 3px;
-      border-radius: 4px;
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      font-weight: 500;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
     }
-    .vocab-highlight:hover {
-      background-color: rgba(43, 76, 126, 0.15);
-      border-bottom-color: #2B4C7E;
-      color: #2B4C7E;
-    }
-
-    /* 錄音中脈動動畫 */
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(139, 58, 58, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(139, 58, 58, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(139, 58, 58, 0); }
-    }
-    .recording-pulse {
-      animation: pulse-ring 1.5s infinite;
+    .tab-btn:hover { border-color: var(--accent-crimson); }
+    .tab-btn.active {
+      background: var(--accent-crimson);
+      color: #fff;
+      border-color: var(--accent-crimson);
     }
 
-    /* 隱藏 scrollbar 但可捲動 */
-    .no-scrollbar::-webkit-scrollbar {
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(44, 36, 27, 0.06);
+    }
+
+    /* Controls bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .btn {
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary { background: #6b5b49; }
+    .btn-crimson { background: var(--accent-crimson); }
+    .btn-green { background: var(--accent-green); }
+    .btn-sm { padding: 6px 10px; font-size: 0.85rem; }
+
+    select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    /* Reading Article */
+    .article-p {
+      margin-bottom: 16px;
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+    .article-zh {
+      display: none;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #f2ead9;
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+    }
+    .article-zh.show { display: block; }
+    .vocab-link {
+      border-bottom: 2px dotted var(--accent-crimson);
+      color: var(--accent-crimson);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .vocab-link:hover { background: #fce8e6; }
+
+    /* Vocab Grid */
+    .vocab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .vocab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .vocab-word { font-size: 1.35rem; font-weight: 700; color: var(--accent-crimson); }
+    .vocab-phonetic { color: var(--text-muted); font-size: 0.95rem; margin-left: 6px; }
+    .vocab-tag {
+      background: #e9dfc8;
+      color: #4a3f35;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .vocab-example {
+      background: #f8f3e8;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.96rem;
+    }
+    .vocab-example-zh { color: var(--text-muted); font-size: 0.88rem; margin-top: 2px; }
+
+    /* Practice Panel */
+    .practice-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f3f7fa;
+      border: 1px solid #d0dfe8;
+      border-radius: 10px;
+    }
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .mode-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-blue);
+      background: #fff;
+      color: var(--accent-blue);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .mode-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    /* Volume Meter */
+    .meter-wrap {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .meter-wrap.active { display: flex; }
+    .meter-bar-bg {
+      flex: 1;
+      height: 12px;
+      background: #e0e0e0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .meter-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4caf50, #ffc107, #f44336);
+      transition: width 0.08s linear;
+    }
+
+    .result-box {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #d9e2ec;
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .result-box.show { display: block; }
+    .score-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: bold;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .score-high { background: #2d6a4f; }
+    .score-mid { background: #d97706; }
+    .score-low { background: #b91c1c; }
+
+    /* Grammar & Quiz */
+    .quiz-item { margin-bottom: 20px; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .word-chip {
+      background: #fff;
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .word-chip:hover { background: #e8f1f8; }
+    .answer-area {
+      min-height: 44px;
+      border: 2px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: #fcfaf5;
+      margin-bottom: 8px;
+    }
+    .quiz-feedback { font-weight: 600; font-size: 0.92rem; margin-top: 6px; }
+
+    /* Popup Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      border: 2px solid var(--accent-gold);
+    }
+
+    .browser-tip {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #5d4037;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body>
 
-  <!-- 頂部裝飾金線 -->
-  <div class="h-1.5 bg-gradient-to-r from-royal via-gold to-crimson"></div>
+<header>
+  <span class="badge">Enjoy English • 11/17 Unit 7 • Art 藝術饗宴</span>
+  <h1>The Strange Animal Paintings of the Middle Ages</h1>
+  <p>中世紀奇異動物畫：怪得有趣</p>
+</header>
 
-  <!-- 導覽列與標題區 -->
-  <header class="bg-parchment/95 backdrop-blur-md border-b border-gold/40 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- 品牌標題 -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-royal text-goldLight flex items-center justify-center font-display font-bold text-xl border border-gold shadow-inner shrink-0">
-            E
-          </div>
-          <div>
-            <div class="flex items-center gap-2 text-xs font-medium text-crimson tracking-wider">
-              <span>Enjoy English 11/17</span>
-              <span>•</span>
-              <span>Unit 7 藝術饗宴</span>
-            </div>
-            <h1 class="font-serifTC font-bold text-base sm:text-lg text-ink leading-tight">
-              中世紀奇異動物畫：怪得有趣
-            </h1>
-          </div>
-        </div>
-
-        <!-- 學習進度條 -->
-        <div class="flex items-center gap-4 bg-parchmentDark/80 px-3 py-1.5 rounded-xl border border-gold/30 text-xs">
-          <div class="flex flex-col gap-1 min-w-[110px]">
-            <div class="flex justify-between text-inkLight font-medium">
-              <span>單字發音</span>
-              <span id="progress-vocab-text" class="text-royal font-bold">0/17</span>
-            </div>
-            <div class="w-full bg-white/80 h-1.5 rounded-full overflow-hidden border border-gold/20">
-              <div id="progress-vocab-bar" class="bg-royal h-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-          <div class="h-6 w-px bg-gold/30"></div>
-          <div class="flex flex-col gap-1 min-w-[90px]">
-            <div class="flex justify-between text-inkLight font-medium">
-              <span>重組挑戰</span>
-              <span id="progress-quiz-text" class="text-crimson font-bold">0/3</span>
-            </div>
-            <div class="w-full bg-white/80 h-1.5 rounded-full overflow-hidden border border-gold/20">
-              <div id="progress-quiz-bar" class="bg-crimson h-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 分頁切換導覽 -->
-      <nav class="flex gap-2 mt-3 overflow-x-auto no-scrollbar pb-1" role="tablist">
-        <button onclick="switchTab('article')" id="tab-article" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 bg-royal text-white shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          文章精讀
-        </button>
-        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 bg-parchmentDark text-ink hover:bg-gold/20">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
-          單字與發音練習
-        </button>
-        <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 bg-parchmentDark text-ink hover:bg-gold/20">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-          文法重點小教室
-        </button>
-        <button onclick="switchTab('challenge')" id="tab-challenge" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 bg-parchmentDark text-ink hover:bg-gold/20">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
-          小試身手
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- 主要內容區 -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-    <!-- ==================== 分頁 1：文章精讀 ==================== -->
-    <section id="section-article" class="tab-section space-y-6">
-      <div class="bg-white/90 rounded-2xl border border-gold/40 shadow-manuscript overflow-hidden">
-        <!-- 文章標頭 -->
-        <div class="bg-gradient-to-br from-royalDark via-royal to-[#375E97] text-white p-6 sm:p-8 relative overflow-hidden">
-          <div class="absolute right-0 top-0 opacity-10 pointer-events-none select-none font-display text-9xl leading-none -mr-6 -mt-6">
-            ✦
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs text-goldLight mb-3">
-            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-goldLight/40">Art 藝術饗宴</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-goldLight/40">難度：★★☆☆☆</span>
-          </div>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-parchment leading-snug">
-            The Strange Animal Paintings of the Middle Ages
-          </h2>
-          <p class="font-serifTC text-lg sm:text-xl text-goldLight mt-2">
-            中世紀奇異動物畫：怪得有趣
-          </p>
-          <p class="text-sm italic text-white/80 mt-1">
-            Animals that don't look quite right
-          </p>
-        </div>
-
-        <!-- 朗讀與翻譯控制列 -->
-        <div class="bg-parchmentDark/60 border-b border-gold/30 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="readFullArticle()" class="px-3.5 py-1.5 rounded-lg bg-crimson text-white text-sm font-medium hover:bg-crimson/90 transition flex items-center gap-1.5 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              朗讀整篇
-            </button>
-            <button onclick="stopSpeech()" class="px-3 py-1.5 rounded-lg bg-white border border-gold/40 text-ink text-sm font-medium hover:bg-parchmentDark transition flex items-center gap-1">
-              <svg class="w-4 h-4 text-crimson" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-              停止
-            </button>
-            <div class="flex items-center gap-1 bg-white border border-gold/40 rounded-lg p-1 text-xs">
-              <span class="px-1.5 text-inkLight">語速:</span>
-              <button onclick="setSpeechRate(0.75)" data-rate="0.75" class="rate-btn px-2 py-0.5 rounded font-medium hover:bg-parchmentDark">0.75x</button>
-              <button onclick="setSpeechRate(1.0)" data-rate="1.0" class="rate-btn px-2 py-0.5 rounded font-medium bg-royal text-white">1.0x</button>
-              <button onclick="setSpeechRate(1.25)" data-rate="1.25" class="rate-btn px-2 py-0.5 rounded font-medium hover:bg-parchmentDark">1.25x</button>
-            </div>
-          </div>
-
-          <button onclick="toggleAllTranslations()" id="btn-toggle-trans" class="px-3.5 py-1.5 rounded-lg bg-white border border-royal/40 text-royal text-sm font-medium hover:bg-royal hover:text-white transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
-            顯示中文翻譯
-          </button>
-        </div>
-
-        <!-- 小提示 -->
-        <div class="px-6 pt-4 text-xs text-inkLight flex items-center gap-1.5">
-          <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
-          點擊文章中帶有虛線底線的英文單字或片語，即可查看字義與發音卡片！
-        </div>
-
-        <!-- 三段課文內容 -->
-        <div class="p-6 sm:p-8 space-y-8 text-base sm:text-lg leading-relaxed text-ink">
-          <!-- 第一段 -->
-          <article class="space-y-3 group">
-            <div class="flex items-start justify-between gap-4">
-              <p class="drop-cap flex-1" id="para-1">
-                Medieval paintings of animals have recently <span class="vocab-highlight" onclick="openWordModal('go viral')">gone viral</span> on social media because many of the <span class="vocab-highlight" onclick="openWordModal('creature')">creatures</span> look just like modern internet <span class="vocab-highlight" onclick="openWordModal('meme')">memes</span>. In these pictures, the animals do strange things, have <span class="vocab-highlight" onclick="openWordModal('odd')">odd</span> bodies, and even <span class="vocab-highlight" onclick="openWordModal('possess')">possess</span> human-like faces. For example, some paintings show a snail fighting a <span class="vocab-highlight" onclick="openWordModal('knight')">knight</span>, elephants with <span class="vocab-highlight" onclick="openWordModal('trumpet')">trumpet</span>-like noses, and a cat with an evil-looking expression. <span class="vocab-highlight" onclick="openWordModal('at first glance')">At first glance</span>, these animals seem so wrong that many people <span class="vocab-highlight" onclick="openWordModal('cannot help')">cannot help</span> laughing.
-              </p>
-              <button onclick="speakParagraph(0)" title="朗讀第一段" class="shrink-0 p-2 rounded-full bg-parchmentDark text-royal hover:bg-royal hover:text-white transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-              </button>
-            </div>
-            <p class="para-translation hidden text-sm sm:text-base text-inkLight bg-parchmentDark/60 p-4 rounded-xl border-l-4 border-gold">
-              中世紀的動物畫作最近在社群媒體上爆紅，因為畫中的許多生物看起來就像現代的網路迷因。在這些圖片中，動物們做著奇怪的事、有著怪異的身體，甚至擁有人類般的臉孔。例如，有些畫作描繪了一隻蝸牛與騎士對戰、有著像喇叭一樣鼻子的大象，以及一隻表情看似邪惡的貓。乍看之下，這些動物看起來太不對勁了，以致於許多人忍不住大笑。
-            </p>
-          </article>
-
-          <hr class="border-gold/30" />
-
-          <!-- 第二段 -->
-          <article class="space-y-3 group">
-            <div class="flex items-start justify-between gap-4">
-              <p class="flex-1" id="para-2">
-                In fact, these artists were not bad at drawing. <span class="vocab-highlight" onclick="openWordModal('scholar')">Scholars</span> <span class="vocab-highlight" onclick="openWordModal('point out')">pointed out that</span> <span class="vocab-highlight" onclick="openWordModal('medieval')">medieval</span> art focused more on <span class="vocab-highlight" onclick="openWordModal('religious')">religious</span> meanings and <span class="vocab-highlight" onclick="openWordModal('symbol')">symbols</span> than on <span class="vocab-highlight" onclick="openWordModal('realism')">realism</span>. In addition, during the Middle Ages, most painters had never seen the animals they were asked to draw. Some wild animals lived in <span class="vocab-highlight" onclick="openWordModal('distant')">distant</span> lands, and most people had little opportunity to travel at that time. As a result, artists had to rely on their <span class="vocab-highlight" onclick="openWordModal('imagination')">imagination</span>. They <span class="vocab-highlight" onclick="openWordModal('base A on B')">based their paintings on</span> <span class="vocab-highlight" onclick="openWordModal('traveler')">travelers'</span> stories, old books, copied <span class="vocab-highlight" onclick="openWordModal('manuscript')">manuscripts</span>, and religious texts.
-              </p>
-              <button onclick="speakParagraph(1)" title="朗讀第二段" class="shrink-0 p-2 rounded-full bg-parchmentDark text-royal hover:bg-royal hover:text-white transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-              </button>
-            </div>
-            <p class="para-translation hidden text-sm sm:text-base text-inkLight bg-parchmentDark/60 p-4 rounded-xl border-l-4 border-gold">
-              事實上，這些藝術家並不是不擅長畫畫。學者指出，中世紀藝術比起寫實性，更注重宗教意義和象徵。此外，在中世紀，大多數畫家從未見過他們被要求去畫的動物。一些野生動物生活在遙遠的國度，而當時大多數人幾乎沒有機會旅行。因此，藝術家必須依賴他們的想像力。他們根據旅行者的故事、古書、抄寫的手稿和宗教文本來創作畫作。
-            </p>
-          </article>
-
-          <hr class="border-gold/30" />
-
-          <!-- 第三段 -->
-          <article class="space-y-3 group">
-            <div class="flex items-start justify-between gap-4">
-              <p class="flex-1" id="para-3">
-                People find these paintings funny because their style is very different from today's <span class="vocab-highlight" onclick="openWordModal('visual')">visual</span> standards. However, these strange animal drawings also reveal how medieval people understood the world through <span class="vocab-highlight" onclick="openWordModal('vivid')">vivid</span> imaginations, limited information, and cultural beliefs.
-              </p>
-              <button onclick="speakParagraph(2)" title="朗讀第三段" class="shrink-0 p-2 rounded-full bg-parchmentDark text-royal hover:bg-royal hover:text-white transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-              </button>
-            </div>
-            <p class="para-translation hidden text-sm sm:text-base text-inkLight bg-parchmentDark/60 p-4 rounded-xl border-l-4 border-gold">
-              人們覺得這些畫作很有趣，因為它們的風格與現今的視覺標準非常不同。然而，這些奇怪的動物畫作也揭示了中世紀的人們是如何透過生動的想像力、有限的資訊和文化信仰來理解世界的。
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 分頁 2：單字與發音練習 ==================== -->
-    <section id="section-vocab" class="tab-section hidden space-y-6">
-      <!-- 瀏覽器語音辨識支援度提示 -->
-      <div id="speech-warning" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl text-sm flex items-start gap-2.5">
-        <svg class="w-5 h-5 shrink-0 mt-0.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        <div>
-          <strong>提示：</strong>您的瀏覽器不支援語音辨識功能，建議使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 瀏覽器以體驗完整的「錄音發音準確度檢測」。您仍可正常使用聽發音功能。
-        </div>
-      </div>
-
-      <!-- 分類篩選按鈕 -->
-      <div class="flex flex-wrap gap-2">
-        <button onclick="filterVocab('all')" data-cat="all" class="vocab-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-royal text-white shadow-sm transition">全部 (22)</button>
-        <button onclick="filterVocab('key')" data-cat="key" class="vocab-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-gold/40 text-ink hover:bg-parchmentDark transition">必學單字片語 (8)</button>
-        <button onclick="filterVocab('dict')" data-cat="dict" class="vocab-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-gold/40 text-ink hover:bg-parchmentDark transition">中世紀圖畫小字典 (5)</button>
-        <button onclick="filterVocab('adv')" data-cat="adv" class="vocab-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-gold/40 text-ink hover:bg-parchmentDark transition">進階單字補給站 (4)</button>
-        <button onclick="filterVocab('plus')" data-cat="plus" class="vocab-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-gold/40 text-ink hover:bg-parchmentDark transition">Enjoy Plus 補充 (5)</button>
-      </div>
-
-      <!-- 單字卡片列表 -->
-      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- 由 JavaScript 動態渲染 -->
-      </div>
-    </section>
-
-    <!-- ==================== 分頁 3：文法重點小教室 ==================== -->
-    <section id="section-grammar" class="tab-section hidden space-y-6">
-      <div class="bg-white/90 rounded-2xl border border-gold/40 shadow-manuscript p-6 sm:p-8 space-y-6">
-        <div class="border-b border-gold/40 pb-4">
-          <span class="text-xs font-bold text-crimson uppercase tracking-wider">English Highlights</span>
-          <h2 class="font-serifTC text-2xl sm:text-3xl font-bold text-ink mt-1">
-            so... that... vs. so that...
-          </h2>
-          <p class="text-sm text-inkLight mt-1">輕鬆分辨「表示結果」與「表示目的」的常見句型</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- 句型 1 -->
-          <div class="bg-parchment rounded-2xl border border-royal/30 p-6 space-y-4">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-royal text-white flex items-center justify-center font-bold text-sm">1</span>
-              <h3 class="font-bold text-lg text-royal">S + V + so + Adj. / Adv. + that + S + V</h3>
-            </div>
-            <p class="text-sm font-medium text-crimson bg-crimson/10 inline-block px-3 py-1 rounded-full">
-              如此……以致於／因此／所以……（表示程度導致結果）
-            </p>
-            <p class="text-sm text-ink leading-relaxed">
-              <strong>so... that...</strong> 用來表示某事物達到某種程度而導致的<strong>結果</strong>。so 為副詞，表「如此地」，其後接形容詞或副詞；that 為副詞連接詞，引導的副詞子句修飾其前的 so。
-            </p>
-            <div class="space-y-3 pt-2">
-              <div class="bg-white p-4 rounded-xl border border-gold/30 shadow-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="font-medium text-ink">The soup is <span class="text-crimson font-bold">so</span> hot <span class="text-crimson font-bold">that</span> I can't eat it now.</p>
-                  <button onclick="speakText('The soup is so hot that I cannot eat it now.')" class="shrink-0 p-1.5 rounded-lg bg-parchmentDark text-royal hover:bg-royal hover:text-white transition" title="朗讀例句">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-                  </button>
-                </div>
-                <p class="text-xs text-inkLight mt-1">這碗湯太燙了，因此我現在喝不了。</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-gold/30 shadow-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="font-medium text-ink">The teacher speaks <span class="text-crimson font-bold">so</span> fast <span class="text-crimson font-bold">that</span> I can't understand what she is saying.</p>
-                  <button onclick="speakText('The teacher speaks so fast that I cannot understand what she is saying.')" class="shrink-0 p-1.5 rounded-lg bg-parchmentDark text-royal hover:bg-royal hover:text-white transition" title="朗讀例句">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-                  </button>
-                </div>
-                <p class="text-xs text-inkLight mt-1">老師講太快，以致於我聽不懂她在說什麼。</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 句型 2 -->
-          <div class="bg-parchment rounded-2xl border border-crimson/30 p-6 space-y-4">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center font-bold text-sm">2</span>
-              <h3 class="font-bold text-lg text-crimson">S + V + so that + S + can / may / will + V</h3>
-            </div>
-            <p class="text-sm font-medium text-royal bg-royal/10 inline-block px-3 py-1 rounded-full">
-              如此／以便……（表示目的）
-            </p>
-            <p class="text-sm text-ink leading-relaxed">
-              <strong>so that...</strong> 為表示「<strong>目的</strong>」的副詞連接詞，引導副詞子句以修飾主要子句，表示「如此／以便……」。此外，在 so that 引導的副詞子句中，通常會有助動詞 <strong>can、may 或 will</strong>（過去式用 could、might 或 would）。
-            </p>
-            <div class="space-y-3 pt-2">
-              <div class="bg-white p-4 rounded-xl border border-gold/30 shadow-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="font-medium text-ink">I got up early <span class="text-royal font-bold">so that</span> I <span class="text-royal font-bold">could</span> catch the first bus.</p>
-                  <button onclick="speakText('I got up early so that I could catch the first bus.')" class="shrink-0 p-1.5 rounded-lg bg-parchmentDark text-royal hover:bg-royal hover:text-white transition" title="朗讀例句">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-                  </button>
-                </div>
-                <p class="text-xs text-inkLight mt-1">我很早起床，以便能趕上第一班公車。</p>
-              </div>
-              <div class="bg-gold/15 border border-gold/40 p-4 rounded-xl text-xs text-ink">
-                <strong class="text-crimson">💡 課文中的應用（第一段末句）：</strong><br />
-                At first glance, these animals seem <strong>so</strong> wrong <strong>that</strong> many people cannot help laughing.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 分頁 4：小試身手 ==================== -->
-    <section id="section-challenge" class="tab-section hidden space-y-6">
-      <div class="bg-white/90 rounded-2xl border border-gold/40 shadow-manuscript p-6 sm:p-8 space-y-6">
-        <div class="border-b border-gold/40 pb-4">
-          <span class="text-xs font-bold text-crimson uppercase tracking-wider">Challenge Yourself</span>
-          <h2 class="font-serifTC text-2xl sm:text-3xl font-bold text-ink mt-1">
-            寫寫看吧！單字重組練習
-          </h2>
-          <p class="text-sm text-inkLight mt-1">請點擊下方的字詞卡片，將它們排成正確通順的英文句子。</p>
-        </div>
-
-        <div id="quiz-container" class="space-y-6">
-          <!-- 由 JavaScript 動態渲染 -->
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 頁尾 -->
-  <footer class="bg-parchmentDark/80 border-t border-gold/30 py-5 text-center text-xs text-inkLight mt-8">
-    <p>《Enjoy English》11/17 Unit 7：The Strange Animal Paintings of the Middle Ages</p>
-    <p class="mt-1">互動式雜誌講解與英語發音學習平台</p>
-  </footer>
-
-  <!-- ==================== 單字快速查詢彈跳卡片 Modal ==================== -->
-  <div id="word-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="closeWordModal(event)">
-    <div class="bg-parchment border-2 border-gold rounded-2xl max-w-md w-full p-6 shadow-2xl relative" onclick="event.stopPropagation()">
-      <button onclick="closeWordModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-parchmentDark hover:bg-gold/30 text-ink flex items-center justify-center transition">
-        ✕
-      </button>
-      <div id="modal-category" class="text-xs font-bold text-crimson uppercase tracking-wider mb-1"></div>
-      <div class="flex items-center gap-3">
-        <h3 id="modal-word" class="font-display text-2xl font-bold text-royal"></h3>
-        <button id="modal-speak-btn" class="p-2 rounded-full bg-royal text-white hover:bg-royalDark transition shadow-sm" title="聽發音">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-        </button>
-      </div>
-      <div id="modal-phonetic" class="text-sm text-inkLight mt-0.5"></div>
-      <div id="modal-meaning" class="text-lg font-bold text-ink mt-3 pb-3 border-b border-gold/30"></div>
-      <div id="modal-example-box" class="mt-3 space-y-1.5">
-        <div class="flex items-start justify-between gap-2">
-          <p id="modal-example-en" class="text-sm font-medium text-ink"></p>
-          <button id="modal-example-speak-btn" class="shrink-0 p-1.5 rounded-lg bg-parchmentDark text-royal hover:bg-royal hover:text-white transition" title="朗讀例句">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-          </button>
-        </div>
-        <p id="modal-example-zh" class="text-xs text-inkLight"></p>
-      </div>
-      <div class="mt-5 flex justify-end">
-        <button onclick="jumpToVocabTab()" class="px-4 py-2 rounded-xl bg-gold/20 text-ink font-medium text-sm hover:bg-gold/40 border border-gold transition">
-          前往單字區錄音練習 →
-        </button>
-      </div>
-    </div>
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('reading', this)">📖 文章精讀</button>
+    <button class="tab-btn" onclick="switchTab('vocab', this)">🎤 單字與發音檢測</button>
+    <button class="tab-btn" onclick="switchTab('grammar', this)">💡 文法重點小教室</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">✏️ 小試身手</button>
   </div>
 
-  <!-- 自訂通知訊息 Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-ink text-parchment px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"></div>
+  <!-- Reading Section -->
+  <section id="reading" class="section active">
+    <div class="card">
+      <div class="controls-bar">
+        <button class="btn" onclick="speakArticle()">🔊 朗讀全文</button>
+        <button class="btn btn-secondary" onclick="stopSpeak()">⏹ 停止</button>
+        <label style="font-size:0.9rem;">
+          語速：
+          <select id="speechRate">
+            <option value="0.75">0.75x 慢速</option>
+            <option value="1" selected>1.0x 正常</option>
+            <option value="1.25">1.25x 較快</option>
+          </select>
+        </label>
+        <button class="btn btn-crimson" onclick="toggleAllZh()">顯示/隱藏中文翻譯</button>
+      </div>
 
-  <script>
-    /* =====================================================================
-       資料庫：課文、單字與片語、重組題庫
-       ===================================================================== */
-    const paragraphsText = [
-      "Medieval paintings of animals have recently gone viral on social media because many of the creatures look just like modern internet memes. In these pictures, the animals do strange things, have odd bodies, and even possess human-like faces. For example, some paintings show a snail fighting a knight, elephants with trumpet-like noses, and a cat with an evil-looking expression. At first glance, these animals seem so wrong that many people cannot help laughing.",
-      "In fact, these artists were not bad at drawing. Scholars pointed out that medieval art focused more on religious meanings and symbols than on realism. In addition, during the Middle Ages, most painters had never seen the animals they were asked to draw. Some wild animals lived in distant lands, and most people had little opportunity to travel at that time. As a result, artists had to rely on their imagination. They based their paintings on travelers' stories, old books, copied manuscripts, and religious texts.",
-      "People find these paintings funny because their style is very different from today's visual standards. However, these strange animal drawings also reveal how medieval people understood the world through vivid imaginations, limited information, and cultural beliefs."
-    ];
+      <div id="articleContainer"></div>
+    </div>
+  </section>
 
-    const vocabData = [
-      // Key Words & Phrases (8)
-      { id: 'creature', cat: 'key', catLabel: '必學單字片語', word: 'creature', speakWord: 'creature', phonetic: '[ˈkritʃɚ]', pos: 'n.', meaning: '動物；生物', exampleEn: 'Emily saw a strange creature in the forest.', exampleZh: '艾蜜莉在森林裡看到一隻奇怪的動物。' },
-      { id: 'odd', cat: 'key', catLabel: '必學單字片語', word: 'odd', speakWord: 'odd', phonetic: '[ɑd]', pos: 'a.', meaning: '奇怪的，怪異的', exampleEn: 'Dan noticed an odd smell coming from the kitchen.', exampleZh: '丹注意到廚房傳出一股怪味。' },
-      { id: 'cannot help', cat: 'key', catLabel: '必學單字片語', word: 'cannot help V-ing', speakWord: 'cannot help', phonetic: '片語', pos: 'phr.', meaning: '忍不住做…', exampleEn: "Lily couldn't help smiling after hearing the good news.", exampleZh: '莉莉聽到好消息後忍不住微笑。' },
-      { id: 'scholar', cat: 'key', catLabel: '必學單字片語', word: 'scholar', speakWord: 'scholar', phonetic: '[ˈskɑlɚ]', pos: 'n.', meaning: '學者', exampleEn: 'A famous scholar gave a speech at the university.', exampleZh: '一位知名學者在大學演講。' },
-      { id: 'point out', cat: 'key', catLabel: '必學單字片語', word: 'point out + that 子句', speakWord: 'point out that', phonetic: '片語', pos: 'phr.', meaning: '指出…', exampleEn: 'The article pointed out that the color blue may decrease appetite.', exampleZh: '這篇文章指出藍色可能會降低食慾。' },
-      { id: 'distant', cat: 'key', catLabel: '必學單字片語', word: 'distant', speakWord: 'distant', phonetic: '[ˈdɪstənt]', pos: 'a.', meaning: '遙遠的', exampleEn: 'A distant mountain could be seen from the beach.', exampleZh: '從海邊可以看見遠方的山。' },
-      { id: 'imagination', cat: 'key', catLabel: '必學單字片語', word: 'imagination', speakWord: 'imagination', phonetic: '[ɪˌmædʒəˈneʃən]', pos: 'n.', meaning: '想像(力)', exampleEn: 'Rick used his imagination to create a character for his book.', exampleZh: '瑞克用他的想像力為他的書創造了一個角色。' },
-      { id: 'vivid', cat: 'key', catLabel: '必學單字片語', word: 'vivid', speakWord: 'vivid', phonetic: '[ˈvɪvɪd]', pos: 'a.', meaning: '生動的', exampleEn: 'Grandpa told a vivid story about his childhood.', exampleZh: '爺爺講述關於他童年的生動故事。' },
+  <!-- Vocab Section -->
+  <section id="vocab" class="section">
+    <div class="browser-tip">
+      💡 <strong>收音小提示：</strong> 建議使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 開啟。按下「錄音檢測」後，請觀察<strong>即時音量條</strong>是否有波動；若單唸單字常聽不清楚，可切換為 <strong>「唸整句例句」</strong> 模式，辨識準確度會高出非常多！
+    </div>
+    <div class="controls-bar" style="border:none;">
+      <button class="tab-btn active" onclick="filterVocab('all', this)">全部單字</button>
+      <button class="tab-btn" onclick="filterVocab('key', this)">必學單字片語</button>
+      <button class="tab-btn" onclick="filterVocab('dict', this)">中世紀圖畫小字典</button>
+      <button class="tab-btn" onclick="filterVocab('adv', this)">進階補給站</button>
+      <button class="tab-btn" onclick="filterVocab('plus', this)">Enjoy Plus</button>
+    </div>
+    <div id="vocabContainer"></div>
+  </section>
 
-      // 中世紀圖畫小字典 (5)
-      { id: 'medieval', cat: 'dict', catLabel: '中世紀圖畫小字典', word: 'medieval', speakWord: 'medieval', phonetic: '[ˌmidiˈivəl]', pos: 'a.', meaning: '中世紀的', exampleEn: 'Medieval paintings often featured religious themes.', exampleZh: '中世紀的畫作經常以宗教為主題。' },
-      { id: 'knight', cat: 'dict', catLabel: '中世紀圖畫小字典', word: 'knight', speakWord: 'knight', phonetic: '[naɪt]', pos: 'n.', meaning: '騎士', exampleEn: 'Some paintings show a snail fighting a knight.', exampleZh: '有些畫作描繪了一隻蝸牛與騎士對戰。' },
-      { id: 'trumpet', cat: 'dict', catLabel: '中世紀圖畫小字典', word: 'trumpet', speakWord: 'trumpet', phonetic: '[ˈtrʌmpɪt]', pos: 'n.', meaning: '喇叭', exampleEn: 'The elephants were painted with trumpet-like noses.', exampleZh: '大象被畫成有著像喇叭一樣的鼻子。' },
-      { id: 'religious', cat: 'dict', catLabel: '中世紀圖畫小字典', word: 'religious', speakWord: 'religious', phonetic: '[rɪˈlɪdʒəs]', pos: 'a.', meaning: '宗教的', exampleEn: 'Medieval art focused more on religious meanings.', exampleZh: '中世紀藝術更注重宗教意義。' },
-      { id: 'manuscript', cat: 'dict', catLabel: '中世紀圖畫小字典', word: 'manuscript', speakWord: 'manuscript', phonetic: '[ˈmænjəˌskrɪpt]', pos: 'n.', meaning: '手稿', exampleEn: 'Artists copied manuscripts and old books.', exampleZh: '藝術家抄寫手稿和古書。' },
+  <!-- Grammar Section -->
+  <section id="grammar" class="section">
+    <div class="card">
+      <h2 style="color:var(--accent-crimson); margin-bottom:12px;">so... that... vs. so that...</h2>
 
-      // Advanced Words (4)
-      { id: 'possess', cat: 'adv', catLabel: '進階單字補給站', word: 'possess', speakWord: 'possess', phonetic: '[pəˈzɛs]', pos: 'vt.', meaning: '擁有', exampleEn: 'The animals even possess human-like faces.', exampleZh: '這些動物甚至擁有人類般的臉孔。' },
-      { id: 'symbol', cat: 'adv', catLabel: '進階單字補給站', word: 'symbol', speakWord: 'symbol', phonetic: '[ˈsɪmbl]', pos: 'n.', meaning: '象徵', exampleEn: 'The dove is a symbol of peace.', exampleZh: '鴿子是和平的象徵。' },
-      { id: 'traveler', cat: 'adv', catLabel: '進階單字補給站', word: 'traveler', speakWord: 'traveler', phonetic: '[ˈtrævlɚ]', pos: 'n.', meaning: '旅行者', exampleEn: "Artists relied on travelers' stories to draw wild animals.", exampleZh: '藝術家依賴旅行者的故事來畫野生動物。' },
-      { id: 'visual', cat: 'adv', catLabel: '進階單字補給站', word: 'visual', speakWord: 'visual', phonetic: '[ˈvɪʒuəl]', pos: 'a.', meaning: '視覺的', exampleEn: "Their style is very different from today's visual standards.", exampleZh: '它們的風格與現今的視覺標準非常不同。' },
+      <div style="margin-bottom:20px;">
+        <h3 style="color:var(--accent-blue); margin-bottom:6px;">1. so + Adj. / Adv. + that + S + V（如此……以致於……）</h3>
+        <p>表示某事物達到某種程度而導致的結果。<code>so</code> 為副詞，其後接形容詞或副詞；<code>that</code> 引導副詞子句修飾 <code>so</code>。</p>
+        <div class="vocab-example">
+          The soup is <strong>so hot that</strong> I can't eat it now.
+          <button class="btn btn-sm" style="margin-left:8px;" onclick="speakText('The soup is so hot that I cannot eat it now.')">🔊</button>
+          <div class="vocab-example-zh">這碗湯太燙了，因此我現在喝不了。</div>
+        </div>
+        <div class="vocab-example">
+          The teacher speaks <strong>so fast that</strong> I can't understand what she is saying.
+          <button class="btn btn-sm" style="margin-left:8px;" onclick="speakText('The teacher speaks so fast that I cannot understand what she is saying.')">🔊</button>
+          <div class="vocab-example-zh">老師講太快，以致於我聽不懂她在說什麼。</div>
+        </div>
+      </div>
 
-      // Enjoy Plus 補充 (5)
-      { id: 'go viral', cat: 'plus', catLabel: 'Enjoy Plus 補充', word: 'go viral', speakWord: 'go viral', phonetic: '[go ˈvaɪrəl]', pos: 'phr.', meaning: '(如病毒般) 快速散播，廣為流傳／爆紅', exampleEn: 'Medieval animal paintings have gone viral online.', exampleZh: '中世紀動物畫作在網路上爆紅。' },
-      { id: 'meme', cat: 'plus', catLabel: 'Enjoy Plus 補充', word: 'meme', speakWord: 'meme', phonetic: '[mim]', pos: 'n.', meaning: '迷因', exampleEn: 'Many of the creatures look just like internet memes.', exampleZh: '許多生物看起來就像網路迷因。' },
-      { id: 'at first glance', cat: 'plus', catLabel: 'Enjoy Plus 補充', word: 'at first glance', speakWord: 'at first glance', phonetic: '[æt fɝst glæns]', pos: 'phr.', meaning: '第一眼，乍看之下', exampleEn: 'At first glance, these animals seem very funny.', exampleZh: '乍看之下，這些動物看起來非常有趣。' },
-      { id: 'realism', cat: 'plus', catLabel: 'Enjoy Plus 補充', word: 'realism', speakWord: 'realism', phonetic: '[ˈriəˌlɪzəm]', pos: 'n.', meaning: '寫實，逼真', exampleEn: 'Medieval art cared less about realism.', exampleZh: '中世紀藝術較不注重寫實性。' },
-      { id: 'base A on B', cat: 'plus', catLabel: 'Enjoy Plus 補充', word: 'base A on B', speakWord: 'base on', phonetic: '片語', pos: 'phr.', meaning: '以 B 為 A 的基礎', exampleEn: 'They based their paintings on old books.', exampleZh: '他們以古書作為畫作的基礎。' }
-    ];
+      <div>
+        <h3 style="color:var(--accent-blue); margin-bottom:6px;">2. S + V + so that + S + can / may / will + V（如此／以便……）</h3>
+        <p>表示「目的」的副詞連接詞，子句中通常會有助動詞 <code>can</code>、<code>may</code> 或 <code>will</code>。</p>
+        <div class="vocab-example">
+          I got up early <strong>so that</strong> I could catch the first bus.
+          <button class="btn btn-sm" style="margin-left:8px;" onclick="speakText('I got up early so that I could catch the first bus.')">🔊</button>
+          <div class="vocab-example-zh">我很早起床，以便能趕上第一班公車。</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    const quizData = [
-      {
-        id: 1,
-        prefix: 'A',
-        suffix: "Jim's mind all day.",
-        words: ['dream', 'in', 'stayed', 'vivid'],
-        answer: ['vivid', 'dream', 'stayed', 'in'],
-        fullSentence: "A vivid dream stayed in Jim's mind all day.",
-        zh: '一個生動的夢整天停留在吉姆的腦海裡。'
-      },
-      {
-        id: 2,
-        prefix: 'Taylor',
-        suffix: 'last night.',
-        words: ['odd', 'an', 'received', 'message'],
-        answer: ['received', 'an', 'odd', 'message'],
-        fullSentence: 'Taylor received an odd message last night.',
-        zh: '泰勒昨晚收到一則奇怪的訊息。'
-      },
-      {
-        id: 3,
-        prefix: 'Emma',
-        suffix: 'she had made the right choice.',
-        words: ['wondering', 'help', 'if', "couldn't"],
-        answer: ["couldn't", 'help', 'wondering', 'if'],
-        fullSentence: "Emma couldn't help wondering if she had made the right choice.",
-        zh: '艾瑪忍不住想知道她是否做了正確的選擇。'
-      }
-    ];
+  <!-- Quiz Section -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2 style="color:var(--accent-crimson); margin-bottom:6px;">Challenge Yourself 寫寫看吧！</h2>
+      <p style="color:var(--text-muted); margin-bottom:18px;">請點擊下方字卡，將字詞組合成正確通順的句子。</p>
+      <div id="quizContainer"></div>
+    </div>
+  </section>
+</div>
 
-    /* =====================================================================
-       全域狀態管理
-       ===================================================================== */
-    let currentSpeechRate = 1.0;
-    let translationsVisible = false;
-    let currentVocabFilter = 'all';
-    const practicedVocabs = new Set(); // 已完成發音練習的單字 ID
-    const solvedQuizzes = new Set();   // 已答對的重組題目 ID
-    const quizUserAnswers = { 1: [], 2: [], 3: [] };
-    const audioUrls = {};              // 儲存每位單字的 MediaRecorder 錄音 URL
+<!-- Popup Modal -->
+<div class="modal-overlay" id="wordModal" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div id="modalContent"></div>
+    <button class="btn btn-secondary" style="margin-top:14px; width:100%; justify-content:center;" onclick="document.getElementById('wordModal').classList.remove('show')">關閉</button>
+  </div>
+</div>
 
-    /* =====================================================================
-       初始化與分頁切換
-       ===================================================================== */
-    document.addEventListener('DOMContentLoaded', () => {
-      renderVocabCards();
-      renderQuizzes();
-      checkSpeechRecognitionSupport();
-    });
+<script>
+// ================= DATA =================
+const articleParagraphs = [
+  {
+    en: `<span class="vocab-link" onclick="openWord('medieval')">Medieval</span> paintings of animals have recently <span class="vocab-link" onclick="openWord('go viral')">gone viral</span> on social media because many of the <span class="vocab-link" onclick="openWord('creature')">creatures</span> look just like modern internet <span class="vocab-link" onclick="openWord('meme')">memes</span>. In these pictures, the animals do strange things, have <span class="vocab-link" onclick="openWord('odd')">odd</span> bodies, and even <span class="vocab-link" onclick="openWord('possess')">possess</span> human-like faces. For example, some paintings show a snail fighting a <span class="vocab-link" onclick="openWord('knight')">knight</span>, elephants with <span class="vocab-link" onclick="openWord('trumpet')">trumpet</span>-like noses, and a cat with an evil-looking expression. <span class="vocab-link" onclick="openWord('at first glance')">At first glance</span>, these animals seem so wrong that many people <span class="vocab-link" onclick="openWord('cannot help')">cannot help</span> laughing.`,
+    plainEn: "Medieval paintings of animals have recently gone viral on social media because many of the creatures look just like modern internet memes. In these pictures, the animals do strange things, have odd bodies, and even possess human-like faces. For example, some paintings show a snail fighting a knight, elephants with trumpet-like noses, and a cat with an evil-looking expression. At first glance, these animals seem so wrong that many people cannot help laughing.",
+    zh: "中世紀的動物畫作最近在社群媒體上爆紅，因為畫中許多生物看起來就像現代的網路迷因。在這些畫裡，動物做著奇怪的事、有著怪異的身體，甚至擁有像人類一樣的臉。例如，有些畫作呈現蝸牛大戰騎士、有著像喇叭一樣鼻子的大象，還有一隻表情邪惡的貓。乍看之下，這些動物看起來太不對勁了，讓許多人忍不住發笑。"
+  },
+  {
+    en: `In fact, these artists were not bad at drawing. <span class="vocab-link" onclick="openWord('scholar')">Scholars</span> <span class="vocab-link" onclick="openWord('point out')">pointed out that</span> medieval art focused more on <span class="vocab-link" onclick="openWord('religious')">religious</span> meanings and <span class="vocab-link" onclick="openWord('symbol')">symbols</span> than on <span class="vocab-link" onclick="openWord('realism')">realism</span>. In addition, during the Middle Ages, most painters had never seen the animals they were asked to draw. Some wild animals lived in <span class="vocab-link" onclick="openWord('distant')">distant</span> lands, and most people had little opportunity to travel at that time. As a result, artists had to rely on their <span class="vocab-link" onclick="openWord('imagination')">imagination</span>. They <span class="vocab-link" onclick="openWord('base on')">based</span> their paintings on <span class="vocab-link" onclick="openWord('traveler')">travelers'</span> stories, old books, copied <span class="vocab-link" onclick="openWord('manuscript')">manuscripts</span>, and religious texts.`,
+    plainEn: "In fact, these artists were not bad at drawing. Scholars pointed out that medieval art focused more on religious meanings and symbols than on realism. In addition, during the Middle Ages, most painters had never seen the animals they were asked to draw. Some wild animals lived in distant lands, and most people had little opportunity to travel at that time. As a result, artists had to rely on their imagination. They based their paintings on travelers' stories, old books, copied manuscripts, and religious texts.",
+    zh: "事實上，這些藝術家並不是不擅長畫畫。學者指出，中世紀藝術更著重於宗教意義與象徵，而非寫實。此外，在中世紀時期，大多數畫家從未親眼見過他們被要求繪製的動物。有些野生動物生活在遙遠的國度，而當時大多數人幾乎沒有機會旅行。因此，藝術家必須依賴他們的想像力。他們根據旅行者的故事、古書、抄寫的手稿與宗教經典來作畫。"
+  },
+  {
+    en: `People find these paintings funny because their style is very different from today's <span class="vocab-link" onclick="openWord('visual')">visual</span> standards. However, these strange animal drawings also reveal how medieval people understood the world through <span class="vocab-link" onclick="openWord('vivid')">vivid</span> imaginations, limited information, and cultural beliefs.`,
+    plainEn: "People find these paintings funny because their style is very different from today's visual standards. However, these strange animal drawings also reveal how medieval people understood the world through vivid imaginations, limited information, and cultural beliefs.",
+    zh: "人們覺得這些畫作很有趣，因為它們的風格與現今的視覺標準大不相同。然而，這些奇異的動物畫也揭示了中世紀的人們是如何透過生動的想像力、有限的資訊與文化信仰來理解世界的。"
+  }
+];
 
-    function switchTab(tabName) {
-      stopSpeech();
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+const vocabData = [
+  // Key Words
+  { id: 'creature', cat: 'key', word: 'creature', phonetic: "[ˈkritʃɚ]", pos: 'n.', meaning: '動物；生物', example: 'Emily saw a strange creature in the forest.', exampleZh: '艾蜜莉在森林裡看到一隻奇怪的動物。' },
+  { id: 'odd', cat: 'key', word: 'odd', phonetic: "[ɑd]", pos: 'a.', meaning: '奇怪的，怪異的', example: 'Dan noticed an odd smell coming from the kitchen.', exampleZh: '丹注意到廚房傳出一股怪味。' },
+  { id: 'cannot help', cat: 'key', word: "cannot help", phonetic: "phrase", pos: 'phr.', meaning: '忍不住做…… (+ V-ing)', example: "Lily couldn't help smiling after hearing the good news.", exampleZh: '莉莉聽到好消息後忍不住微笑。' },
+  { id: 'scholar', cat: 'key', word: 'scholar', phonetic: "[ˈskɑlɚ]", pos: 'n.', meaning: '學者', example: 'A famous scholar gave a speech at the university.', exampleZh: '一位知名學者在大學演講。' },
+  { id: 'point out', cat: 'key', word: 'point out', phonetic: "phrase", pos: 'phr.', meaning: '指出 (+ that 子句)', example: 'The article pointed out that the color blue may decrease appetite.', exampleZh: '這篇文章指出藍色可能會降低食慾。' },
+  { id: 'distant', cat: 'key', word: 'distant', phonetic: "[ˈdɪstənt]", pos: 'a.', meaning: '遙遠的', example: 'A distant mountain could be seen from the beach.', exampleZh: '從海邊可以看見遠方的山。' },
+  { id: 'imagination', cat: 'key', word: 'imagination', phonetic: "[ɪˌmædʒəˈneʃən]", pos: 'n.', meaning: '想像（力）', example: 'Rick used his imagination to create a character for his book.', exampleZh: '瑞克用他的想像力為他的書創造了一個角色。' },
+  { id: 'vivid', cat: 'key', word: 'vivid', phonetic: "[ˈvɪvɪd]", pos: 'a.', meaning: '生動的', example: 'Grandpa told a vivid story about his childhood.', exampleZh: '爺爺講述關於他童年的生動故事。' },
+  // Dict
+  { id: 'medieval', cat: 'dict', word: 'medieval', phonetic: "[ˌmɪdɪˈivəl]", pos: 'a.', meaning: '中世紀的', example: 'Medieval paintings of animals have recently gone viral.', exampleZh: '中世紀的動物畫作最近爆紅了。' },
+  { id: 'knight', cat: 'dict', word: 'knight', phonetic: "[naɪt]", pos: 'n.', meaning: '騎士', example: 'Some paintings show a snail fighting a knight.', exampleZh: '有些畫作描繪蝸牛大戰騎士。' },
+  { id: 'trumpet', cat: 'dict', word: 'trumpet', phonetic: "[ˈtrʌmpɪt]", pos: 'n.', meaning: '喇叭', example: 'The elephant has a trumpet-like nose.', exampleZh: '這頭大象有個像喇叭一樣的鼻子。' },
+  { id: 'religious', cat: 'dict', word: 'religious', phonetic: "[rɪˈlɪdʒəs]", pos: 'a.', meaning: '宗教的', example: 'Medieval art focused more on religious meanings.', exampleZh: '中世紀藝術更著重於宗教意義。' },
+  { id: 'manuscript', cat: 'dict', word: 'manuscript', phonetic: "[ˈmænjəˌskrɪpt]", pos: 'n.', meaning: '手稿', example: 'They based their paintings on copied manuscripts.', exampleZh: '他們以抄寫的手稿作為畫作基礎。' },
+  // Advanced
+  { id: 'possess', cat: 'adv', word: 'possess', phonetic: "[pəˈzɛs]", pos: 'vt.', meaning: '擁有', example: 'Some animals possess human-like faces in the pictures.', exampleZh: '畫中有些動物擁有人類般的臉孔。' },
+  { id: 'symbol', cat: 'adv', word: 'symbol', phonetic: "[ˈsɪmbəl]", pos: 'n.', meaning: '象徵', example: 'The dove is a symbol of peace.', exampleZh: '鴿子是和平的象徵。' },
+  { id: 'traveler', cat: 'adv', word: 'traveler', phonetic: "[ˈtrævlɚ]", pos: 'n.', meaning: '旅行者', example: 'Artists listened to travelers telling stories about wild animals.', exampleZh: '藝術家聽旅行者講述野生動物的故事。' },
+  { id: 'visual', cat: 'adv', word: 'visual', phonetic: "[ˈvɪʒuəl]", pos: 'a.', meaning: '視覺的', example: "Their style is different from today's visual standards.", exampleZh: '他們的風格與現今的視覺標準不同。' },
+  // Enjoy Plus
+  { id: 'go viral', cat: 'plus', word: 'viral', phonetic: "[ˈvaɪrəl]", pos: 'a.', meaning: '（網路上）如病毒般迅速流傳的', example: 'The funny cat video went viral online.', exampleZh: '那部有趣的貓咪影片在網路上爆紅了。' },
+  { id: 'meme', cat: 'plus', word: 'meme', phonetic: "[mim]", pos: 'n.', meaning: '迷因', example: 'Many creatures look just like modern internet memes.', exampleZh: '許多生物看起來就像現代網路迷因。' },
+  { id: 'at first glance', cat: 'plus', word: 'at first glance', phonetic: "phrase", pos: 'phr.', meaning: '第一眼，乍看之下', example: 'At first glance, the painting looks very strange.', exampleZh: '乍看之下，這幅畫看起來非常奇怪。' },
+  { id: 'realism', cat: 'plus', word: 'realism', phonetic: "[ˈriəˌlɪzəm]", pos: 'n.', meaning: '寫實，逼真', example: 'Modern art often values realism less than emotion.', exampleZh: '現代藝術有時看重情感勝過寫實。' },
+  { id: 'base on', cat: 'plus', word: 'base A on B', phonetic: "phrase", pos: 'phr.', meaning: '以 B 為 A 的基礎', example: 'The movie is based on a true story.', exampleZh: '這部電影是改編自真實故事。' }
+];
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-royal', 'text-white', 'shadow-sm');
-        btn.classList.add('bg-parchmentDark', 'text-ink');
-      });
-      const activeBtn = document.getElementById(`tab-${tabName}`);
-      activeBtn.classList.remove('bg-parchmentDark', 'text-ink');
-      activeBtn.classList.add('bg-royal', 'text-white', 'shadow-sm');
-    }
+const quizData = [
+  {
+    prefix: '1. A',
+    suffix: "Jim's mind all day.",
+    words: ['dream', 'in', 'stayed', 'vivid'],
+    answer: 'vivid dream stayed in'
+  },
+  {
+    prefix: '2. Taylor',
+    suffix: 'last night.',
+    words: ['odd', 'an', 'received', 'message'],
+    answer: 'received an odd message'
+  },
+  {
+    prefix: '3. Emma',
+    suffix: 'she had made the right choice.',
+    words: ['wondering', 'help', 'if', "couldn't"],
+    answer: "couldn't help wondering if"
+  }
+];
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2400);
-    }
+// ================= RENDERING =================
+function renderArticle() {
+  const container = document.getElementById('articleContainer');
+  container.innerHTML = articleParagraphs.map((p, idx) => `
+    <div class="article-p">
+      <div>
+        ${p.en}
+        <button class="btn btn-sm" style="margin-left:6px; padding:2px 8px;" onclick="speakText(\`${p.plainEn}\`)">🔊 朗讀本段</button>
+      </div>
+      <div class="article-zh" id="zh-${idx}">${p.zh}</div>
+    </div>
+  `).join('');
+}
 
-    /* =====================================================================
-       Web Speech API 朗讀功能 (speechSynthesis)
-       ===================================================================== */
-    function setSpeechRate(rate) {
-      currentSpeechRate = rate;
-      document.querySelectorAll('.rate-btn').forEach(btn => {
-        if (parseFloat(btn.dataset.rate) === rate) {
-          btn.classList.add('bg-royal', 'text-white');
-        } else {
-          btn.classList.remove('bg-royal', 'text-white');
-        }
-      });
-      showToast(`已調整朗讀語速為 ${rate}x`);
-    }
+let currentFilter = 'all';
+const practiceModes = {}; // id -> 'word' | 'sentence'
 
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('您的瀏覽器不支援語音朗讀功能');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.rate = currentSpeechRate;
-      window.speechSynthesis.speak(utter);
-    }
+function renderVocab(filter = 'all') {
+  currentFilter = filter;
+  const container = document.getElementById('vocabContainer');
+  const list = filter === 'all' ? vocabData : vocabData.filter(v => v.cat === filter);
 
-    function speakParagraph(index) {
-      speakText(paragraphsText[index]);
-    }
+  container.innerHTML = list.map(v => {
+    const mode = practiceModes[v.id] || 'word';
+    const catName = { key: '必學單字', dict: '中世紀小字典', adv: '進階補給', plus: 'Enjoy Plus' }[v.cat];
+    return `
+      <div class="vocab-card" id="card-${v.id}">
+        <div class="vocab-header">
+          <div>
+            <span class="vocab-word">${v.word}</span>
+            <span class="vocab-phonetic">${v.phonetic}</span>
+            <span style="margin-left:6px; color:#555; font-size:0.9rem;">${v.pos} ${v.meaning}</span>
+          </div>
+          <span class="vocab-tag">${catName}</span>
+        </div>
 
-    function readFullArticle() {
-      speakText(paragraphsText.join(' '));
-      showToast(`正在以 ${currentSpeechRate}x 語速朗讀整篇文章`);
-    }
+        <div class="vocab-example">
+          <strong>例句：</strong>${v.example}
+          <button class="btn btn-sm" style="margin-left:6px;" onclick="speakText(\`${v.example}\`)">🔊 朗讀例句</button>
+          <div class="vocab-example-zh">${v.exampleZh}</div>
+        </div>
 
-    function stopSpeech() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
+        <div class="practice-box">
+          <div class="mode-switch">
+            <span><strong>練習模式：</strong></span>
+            <button class="mode-btn ${mode === 'word' ? 'active' : ''}" onclick="setPracticeMode('${v.id}', 'word')">只唸單字 (${v.word})</button>
+            <button class="mode-btn ${mode === 'sentence' ? 'active' : ''}" onclick="setPracticeMode('${v.id}', 'sentence')">唸整句例句（推薦，辨識率更高）</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-sm" onclick="speakText(\`${v.word}\`)">🔊 聽單字發音</button>
+            <button class="btn btn-sm btn-crimson" id="recBtn-${v.id}" onclick="startPronunciation('${v.id}')">🎙️ 錄音檢測</button>
+            <button class="btn btn-sm btn-green" id="playBtn-${v.id}" style="display:none;" onclick="playRecording('${v.id}')">▶️ 聽自己的錄音</button>
+          </div>
 
-    function toggleAllTranslations() {
-      translationsVisible = !translationsVisible;
-      document.querySelectorAll('.para-translation').forEach(el => {
-        el.classList.toggle('hidden', !translationsVisible);
-      });
-      const btn = document.getElementById('btn-toggle-trans');
-      btn.innerHTML = translationsVisible
-        ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg> 隱藏中文翻譯`
-        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg> 顯示中文翻譯`;
-    }
-
-    /* =====================================================================
-       文章點擊單字 Modal
-       ===================================================================== */
-    function openWordModal(wordId) {
-      const item = vocabData.find(v => v.id === wordId);
-      if (!item) return;
-      document.getElementById('modal-category').textContent = item.catLabel;
-      document.getElementById('modal-word').textContent = item.word;
-      document.getElementById('modal-phonetic').textContent = `${item.phonetic}  ${item.pos}`;
-      document.getElementById('modal-meaning').textContent = item.meaning;
-      document.getElementById('modal-example-en').textContent = item.exampleEn;
-      document.getElementById('modal-example-zh').textContent = item.exampleZh;
-
-      document.getElementById('modal-speak-btn').onclick = () => speakText(item.speakWord);
-      document.getElementById('modal-example-speak-btn').onclick = () => speakText(item.exampleEn);
-
-      const modal = document.getElementById('word-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeWordModal(e) {
-      if (!e || e.target.id === 'word-modal') {
-        const modal = document.getElementById('word-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function jumpToVocabTab() {
-      closeWordModal();
-      switchTab('vocab');
-    }
-
-    /* =====================================================================
-       單字區渲染與篩選
-       ===================================================================== */
-    function filterVocab(cat) {
-      currentVocabFilter = cat;
-      document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.classList.add('bg-royal', 'text-white', 'shadow-sm');
-          btn.classList.remove('bg-white', 'border', 'border-gold/40', 'text-ink');
-        } else {
-          btn.classList.remove('bg-royal', 'text-white', 'shadow-sm');
-          btn.classList.add('bg-white', 'border', 'border-gold/40', 'text-ink');
-        }
-      });
-      renderVocabCards();
-    }
-
-    function renderVocabCards() {
-      const grid = document.getElementById('vocab-grid');
-      const filtered = currentVocabFilter === 'all'
-        ? vocabData
-        : vocabData.filter(v => v.cat === currentVocabFilter);
-
-      grid.innerHTML = filtered.map(item => {
-        const safeId = item.id.replace(/\s+/g, '-');
-        const isPracticed = practicedVocabs.has(item.id);
-        return `
-          <div id="card-${safeId}" class="bg-white/95 rounded-2xl border ${isPracticed ? 'border-emerald-400' : 'border-gold/40'} shadow-card p-5 flex flex-col justify-between gap-4 transition hover:shadow-manuscript">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-parchmentDark text-crimson border border-gold/30">${item.catLabel}</span>
-                ${isPracticed ? '<span class="text-xs font-bold text-emerald-700 flex items-center gap-1">✓ 已練習</span>' : ''}
-              </div>
-              <div class="flex items-baseline flex-wrap gap-x-2.5 gap-y-1">
-                <h3 class="font-display text-xl font-bold text-royal">${item.word}</h3>
-                <span class="text-sm text-inkLight">${item.phonetic}</span>
-                <span class="text-xs font-semibold text-crimson">${item.pos}</span>
-              </div>
-              <p class="text-base font-bold text-ink mt-1.5">${item.meaning}</p>
-
-              <!-- 例句區塊 -->
-              <div class="mt-3 bg-parchment rounded-xl p-3 border border-gold/20 text-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="text-ink font-medium leading-snug">${item.exampleEn}</p>
-                  <button onclick="speakText('${item.exampleEn.replace(/'/g, "\\'")}')" title="朗讀例句" class="shrink-0 p-1.5 rounded-lg bg-white border border-gold/40 text-royal hover:bg-royal hover:text-white transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-                  </button>
-                </div>
-                <p class="text-xs text-inkLight mt-1">${item.exampleZh}</p>
-              </div>
-            </div>
-
-            <!-- 互動按鈕與發音結果區 -->
-            <div class="space-y-3 pt-2 border-t border-gold/20">
-              <div class="flex flex-wrap items-center gap-2">
-                <button onclick="speakText('${item.speakWord.replace(/'/g, "\\'")}')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl bg-royal text-white text-sm font-medium hover:bg-royalDark transition flex items-center justify-center gap-1.5 shadow-sm">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
-                  聽發音
-                </button>
-                <button id="rec-btn-${safeId}" onclick="startPronunciationCheck('${item.id}')" class="flex-1 min-w-[130px] py-2 px-3 rounded-xl bg-crimson text-white text-sm font-medium hover:bg-crimson/90 transition flex items-center justify-center gap-1.5 shadow-sm">
-                  <span>🎤 錄音檢測</span>
-                </button>
-              </div>
-
-              <!-- 辨識結果呈現區 -->
-              <div id="result-${safeId}" class="hidden rounded-xl p-3 text-xs border space-y-2"></div>
+          <div class="meter-wrap" id="meter-${v.id}">
+            <span>收音音量：</span>
+            <div class="meter-bar-bg">
+              <div class="meter-bar-fill" id="meterFill-${v.id}"></div>
             </div>
           </div>
-        `;
-      }).join('');
+
+          <div class="result-box" id="res-${v.id}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setPracticeMode(id, mode) {
+  practiceModes[id] = mode;
+  renderVocab(currentFilter);
+}
+
+function filterVocab(cat, btn) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderVocab(cat);
+}
+
+// ================= TABS & SPEECH =================
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  stopSpeak();
+}
+
+function toggleAllZh() {
+  document.querySelectorAll('.article-zh').forEach(el => el.classList.toggle('show'));
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('您的瀏覽器不支援語音朗讀功能。');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = parseFloat(document.getElementById('speechRate')?.value || 1);
+  window.speechSynthesis.speak(utter);
+}
+
+function speakArticle() {
+  const fullText = articleParagraphs.map(p => p.plainEn).join(' ');
+  speakText(fullText);
+}
+
+function stopSpeak() {
+  window.speechSynthesis.cancel();
+}
+
+function openWord(id) {
+  const v = vocabData.find(x => x.id === id);
+  if (!v) return;
+  document.getElementById('modalContent').innerHTML = `
+    <h2 style="color:var(--accent-crimson);">${v.word} <span style="font-size:1rem; color:#666;">${v.phonetic}</span></h2>
+    <p style="margin:6px 0;"><strong>${v.pos} ${v.meaning}</strong></p>
+    <div class="vocab-example">
+      ${v.example}
+      <div class="vocab-example-zh">${v.exampleZh}</div>
+    </div>
+    <button class="btn" onclick="speakText(\`${v.word}\`)">🔊 單字發音</button>
+    <button class="btn btn-secondary" onclick="speakText(\`${v.example}\`)">🔊 朗讀例句</button>
+  `;
+  document.getElementById('wordModal').classList.add('show');
+}
+
+function closeModal(e) {
+  document.getElementById('wordModal').classList.remove('show');
+}
+
+// ================= PRONUNCIATION + VOLUME METER + MAX ALTERNATIVES =================
+const recordedAudioUrls = {};
+let activeStream = null;
+let audioCtx = null;
+let meterRaf = null;
+
+function stopVolumeMeter(id) {
+  if (meterRaf) cancelAnimationFrame(meterRaf);
+  if (audioCtx) {
+    audioCtx.close().catch(() => {});
+    audioCtx = null;
+  }
+  if (activeStream) {
+    activeStream.getTracks().forEach(t => t.stop());
+    activeStream = null;
+  }
+  const meter = document.getElementById(`meter-${id}`);
+  if (meter) meter.classList.remove('active');
+}
+
+function similarity(a, b) {
+  const s1 = a.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+  const s2 = b.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+  if (!s1 || !s2) return 0;
+  if (s1 === s2) return 100;
+  const dp = Array.from({ length: s1.length + 1 }, () => Array(s2.length + 1).fill(0));
+  for (let i = 0; i <= s1.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= s2.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= s1.length; i++) {
+    for (let j = 1; j <= s2.length; j++) {
+      const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
     }
+  }
+  const dist = dp[s1.length][s2.length];
+  return Math.round((1 - dist / Math.max(s1.length, s2.length)) * 100);
+}
 
-    /* =====================================================================
-       語音辨識 + 錄音回放 + Levenshtein 相似度演算法
-       ===================================================================== */
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+async function startPronunciation(id) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert('您的瀏覽器不支援語音辨識，請改用 Google Chrome 或 Microsoft Edge。');
+    return;
+  }
 
-    function checkSpeechRecognitionSupport() {
-      if (!SpeechRecognition) {
-        document.getElementById('speech-warning').classList.remove('hidden');
+  const v = vocabData.find(x => x.id === id);
+  const mode = practiceModes[id] || 'word';
+  const target = mode === 'word' ? v.word : v.example;
+
+  const recBtn = document.getElementById(`recBtn-${id}`);
+  const resBox = document.getElementById(`res-${id}`);
+  const playBtn = document.getElementById(`playBtn-${id}`);
+  const meterWrap = document.getElementById(`meter-${id}`);
+  const meterFill = document.getElementById(`meterFill-${id}`);
+
+  resBox.classList.add('show');
+  resBox.innerHTML = '🎙️ 準備收音中... 請對著麥克風清楚唸出：<br><strong>' + target + '</strong>';
+  recBtn.disabled = true;
+  recBtn.textContent = '⏳ 收音中...';
+
+  // Start microphone stream for volume meter & audio playback
+  let mediaRecorder = null;
+  let chunks = [];
+  try {
+    activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    meterWrap.classList.add('active');
+
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const source = audioCtx.createMediaStreamSource(activeStream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    source.connect(analyser);
+    const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+    const updateMeter = () => {
+      analyser.getByteFrequencyData(dataArray);
+      let sum = 0;
+      for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+      const avg = sum / dataArray.length;
+      const pct = Math.min(100, Math.round(avg * 2.2));
+      meterFill.style.width = pct + '%';
+      meterRaf = requestAnimationFrame(updateMeter);
+    };
+    updateMeter();
+
+    mediaRecorder = new MediaRecorder(activeStream);
+    mediaRecorder.ondataavailable = e => chunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      recordedAudioUrls[id] = URL.createObjectURL(blob);
+      playBtn.style.display = 'inline-flex';
+    };
+    mediaRecorder.start();
+  } catch (err) {
+    resBox.innerHTML = '⚠️ 無法存取麥克風，請確認瀏覽器已允許麥克風權限。';
+    recBtn.disabled = false;
+    recBtn.textContent = '🎙️ 錄音檢測';
+    return;
+  }
+
+  // Start Speech Recognition with maxAlternatives = 5
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 5;
+
+  recognition.onresult = (event) => {
+    const results = event.results[0];
+    let bestTranscript = '';
+    let bestScore = -1;
+    const candidates = [];
+
+    for (let i = 0; i < results.length; i++) {
+      const text = results[i].transcript;
+      const sc = similarity(target, text);
+      candidates.push(`${text} (${sc}%)`);
+      if (sc > bestScore) {
+        bestScore = sc;
+        bestTranscript = text;
       }
     }
 
-    function normalizeText(str) {
-      return str.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+    const badgeClass = bestScore >= 80 ? 'score-high' : (bestScore >= 55 ? 'score-mid' : 'score-low');
+    const feedback = bestScore >= 80 ? '太棒了！發音非常清楚準確！' : (bestScore >= 55 ? '不錯喔！再試一次讓咬字更清晰。' : '沒關係，可以先聽範讀再試一次，或切換成「唸整句例句」模式。');
+
+    resBox.innerHTML = `
+      <div>準確度：<span class="score-badge ${badgeClass}">${bestScore}%</span> ${feedback}</div>
+      <div style="margin-top:4px;">最佳辨識結果：<strong>${bestTranscript}</strong></div>
+      <div style="margin-top:4px; font-size:0.8rem; color:#666;">（候選詞比對：${candidates.join(' ／ ')}）</div>
+    `;
+  };
+
+  recognition.onerror = (e) => {
+    resBox.innerHTML = `⚠️ 辨識中斷或沒聽到聲音（錯誤：${e.error}）。請確認即時音量條有波動，並試著靠近麥克風一點。`;
+  };
+
+  recognition.onend = () => {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
     }
+    stopVolumeMeter(id);
+    recBtn.disabled = false;
+    recBtn.textContent = '🎙️ 錄音檢測';
+  };
 
-    function levenshteinDistance(a, b) {
-      const matrix = [];
-      for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+  recognition.start();
+}
 
-      for (let i = 1; i <= b.length; i++) {
-        for (let j = 1; j <= a.length; j++) {
-          if (b.charAt(i - 1) === a.charAt(j - 1)) {
-            matrix[i][j] = matrix[i - 1][j - 1];
-          } else {
-            matrix[i][j] = Math.min(
-              matrix[i - 1][j - 1] + 1,
-              matrix[i][j - 1] + 1,
-              matrix[i - 1][j] + 1
-            );
-          }
-        }
-      }
-      return matrix[b.length][a.length];
-    }
+function playRecording(id) {
+  const url = recordedAudioUrls[id];
+  if (url) {
+    new Audio(url).play();
+  }
+}
 
-    function calculateAccuracy(target, spoken) {
-      const t = normalizeText(target);
-      const s = normalizeText(spoken);
-      if (!s) return 0;
-      if (t === s) return 100;
-      const dist = levenshteinDistance(t, s);
-      const maxLen = Math.max(t.length, s.length);
-      return Math.max(0, Math.round((1 - dist / maxLen) * 100));
-    }
+// ================= QUIZ =================
+const quizAnswers = quizData.map(() => []);
 
-    function startPronunciationCheck(wordId) {
-      const item = vocabData.find(v => v.id === wordId);
-      if (!item) return;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = quizData.map((q, idx) => `
+    <div class="quiz-item">
+      <div style="font-weight:600; margin-bottom:6px;">${q.prefix} _____ ${q.suffix}</div>
+      <div class="answer-area" id="ans-${idx}"></div>
+      <div class="word-bank" id="bank-${idx}">
+        ${q.words.map((w, wi) => `<button class="word-chip" onclick="pickWord(${idx}, '${w.replace(/'/g, "\\'")}', this)">${w}</button>`).join('')}
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-green" onclick="checkQuiz(${idx})">檢查答案</button>
+        <button class="btn btn-sm btn-secondary" onclick="resetQuiz(${idx})">重新排列</button>
+      </div>
+      <div class="quiz-feedback" id="qfb-${idx}"></div>
+    </div>
+  `).join('');
+}
 
-      if (!SpeechRecognition) {
-        showToast('您的瀏覽器不支援語音辨識功能，建議使用 Chrome 或 Edge');
-        return;
-      }
+function pickWord(idx, word, btn) {
+  quizAnswers[idx].push(word);
+  btn.style.display = 'none';
+  document.getElementById(`ans-${idx}`).innerHTML = quizAnswers[idx].map(w => `<span class="word-chip" style="background:#e8f1f8;">${w}</span>`).join('');
+}
 
-      const safeId = item.id.replace(/\s+/g, '-');
-      const recBtn = document.getElementById(`rec-btn-${safeId}`);
-      const resBox = document.getElementById(`result-${safeId}`);
+function resetQuiz(idx) {
+  quizAnswers[idx] = [];
+  document.getElementById(`ans-${idx}`).innerHTML = '';
+  document.getElementById(`qfb-${idx}`).innerHTML = '';
+  document.getElementById(`bank-${idx}`).querySelectorAll('button').forEach(b => b.style.display = 'inline-block');
+}
 
-      recBtn.classList.add('recording-pulse', 'bg-red-700');
-      recBtn.innerHTML = '<span>● 聆聽中...</span>';
-      resBox.classList.remove('hidden');
-      resBox.className = 'rounded-xl p-3 text-xs border bg-parchmentDark/60 border-gold/40 text-ink';
-      resBox.innerHTML = '請對著麥克風大聲唸出 <strong>"' + item.speakWord + '"</strong>...';
+function checkQuiz(idx) {
+  const userAns = quizAnswers[idx].join(' ');
+  const fb = document.getElementById(`qfb-${idx}`);
+  if (userAns === quizData[idx].answer) {
+    fb.style.color = '#2d6a4f';
+    fb.innerHTML = '✅ 答對了！完整句子：' + quizData[idx].prefix + ' <strong>' + quizData[idx].answer + '</strong> ' + quizData[idx].suffix;
+  } else {
+    fb.style.color = '#b91c1c';
+    fb.innerHTML = '❌ 再試試看喔！目前的順序是：' + (userAns || '（尚未選擇）');
+  }
+}
 
-      // 嘗試透過 MediaRecorder 同步錄音以便學生回放
-      let mediaRecorder = null;
-      let audioChunks = [];
-      let mediaStream = null;
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ audio: true })
-          .then(stream => {
-            mediaStream = stream;
-            mediaRecorder = new MediaRecorder(stream);
-            mediaRecorder.ondataavailable = e => {
-              if (e.data.size > 0) audioChunks.push(e.data);
-            };
-            mediaRecorder.onstop = () => {
-              if (audioChunks.length > 0) {
-                const blob = new Blob(audioChunks, { type: 'audio/webm' });
-                if (audioUrls[wordId]) URL.revokeObjectURL(audioUrls[wordId]);
-                audioUrls[wordId] = URL.createObjectURL(blob);
-                const audioBtn = document.getElementById(`play-mine-${safeId}`);
-                if (audioBtn) audioBtn.classList.remove('hidden');
-              }
-              if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
-            };
-            mediaRecorder.start();
-          })
-          .catch(() => { /* 若使用者拒絕麥克風或環境不允許 MediaRecorder，仍可繼續嘗試 SpeechRecognition */ });
-      }
-
-      const recognition = new SpeechRecognition();
-      recognition.lang = 'en-US';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      const finishRecording = () => {
-        recBtn.classList.remove('recording-pulse', 'bg-red-700');
-        recBtn.innerHTML = '<span>🎤 再試一次</span>';
-        if (mediaRecorder && mediaRecorder.state === 'recording') {
-          try { mediaRecorder.stop(); } catch (err) {}
-        }
-      };
-
-      recognition.onresult = event => {
-        const transcript = event.results[0][0].transcript;
-        const score = calculateAccuracy(item.speakWord, transcript);
-
-        let badgeClass = '';
-        let feedback = '';
-        if (score >= 85) {
-          badgeClass = 'bg-emerald-50 border-emerald-300 text-emerald-900';
-          feedback = '太棒了！發音非常標準 🎉';
-        } else if (score >= 60) {
-          badgeClass = 'bg-amber-50 border-amber-300 text-amber-900';
-          feedback = '不錯喔，再試一次會更標準！💪';
-        } else {
-          badgeClass = 'bg-rose-50 border-rose-300 text-rose-900';
-          feedback = '需要再練習，先聽聽標準發音吧！🎧';
-        }
-
-        resBox.className = `rounded-xl p-3 text-xs border space-y-2 ${badgeClass}`;
-        resBox.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-sm">準確度：${score}%</span>
-            <span class="font-medium">${feedback}</span>
-          </div>
-          <div class="w-full bg-white/70 h-2 rounded-full overflow-hidden">
-            <div class="h-full ${score >= 85 ? 'bg-emerald-500' : score >= 60 ? 'bg-amber-500' : 'bg-rose-500'} transition-all duration-500" style="width: ${score}%"></div>
-          </div>
-          <div class="flex items-center justify-between flex-wrap gap-2 pt-0.5">
-            <span>辨識到的文字：<strong class="underline">${transcript}</strong></span>
-            <button id="play-mine-${safeId}" onclick="playMyRecording('${wordId}')" class="hidden px-2.5 py-1 rounded-lg bg-white border border-current font-medium hover:opacity-80 transition">
-              ▶ 重播我的錄音
-            </button>
-          </div>
-        `;
-
-        // 更新學習進度（最多以 17 個核心單字計算，或實際總練習數）
-        practicedVocabs.add(wordId);
-        updateProgress();
-      };
-
-      recognition.onerror = event => {
-        resBox.className = 'rounded-xl p-3 text-xs border bg-rose-50 border-rose-200 text-rose-800';
-        resBox.innerHTML = `未偵測到清晰的英語語音（${event.error}），請確認麥克風權限後再試一次。`;
-      };
-
-      recognition.onend = () => {
-        finishRecording();
-      };
-
-      try {
-        recognition.start();
-      } catch (err) {
-        finishRecording();
-        resBox.innerHTML = '語音辨識啟動失敗，請重新整理頁面再試。';
-      }
-    }
-
-    function playMyRecording(wordId) {
-      const url = audioUrls[wordId];
-      if (!url) {
-        showToast('找不到錄音檔');
-        return;
-      }
-      const audio = new Audio(url);
-      audio.play();
-    }
-
-    /* =====================================================================
-       進度條更新
-       ===================================================================== */
-    function updateProgress() {
-      const coreCount = Math.min(practicedVocabs.size, 17);
-      document.getElementById('progress-vocab-text').textContent = `${coreCount}/17`;
-      document.getElementById('progress-vocab-bar').style.width = `${Math.round((coreCount / 17) * 100)}%`;
-
-      document.getElementById('progress-quiz-text').textContent = `${solvedQuizzes.size}/3`;
-      document.getElementById('progress-quiz-bar').style.width = `${Math.round((solvedQuizzes.size / 3) * 100)}%`;
-    }
-
-    /* =====================================================================
-       小試身手：單字重組練習
-       ===================================================================== */
-    function renderQuizzes() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = quizData.map(q => {
-        const selected = quizUserAnswers[q.id];
-        const remaining = q.words.filter(w => {
-          const countInAns = selected.filter(s => s === w).length;
-          const countInPool = q.words.filter(p => p === w).length;
-          return countInAns < countInPool;
-        });
-
-        return `
-          <div class="bg-parchment rounded-2xl border border-gold/40 p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full bg-royal text-white text-xs font-bold">第 ${q.id} 題</span>
-              <button onclick="toggleQuizHint(${q.id})" class="text-xs text-crimson font-medium hover:underline">
-                💡 顯示中文提示
-              </button>
-            </div>
-            <p id="quiz-hint-${q.id}" class="hidden text-sm text-inkLight bg-white/80 px-3 py-2 rounded-lg border-l-4 border-gold">
-              中文翻譯：${q.zh}
-            </p>
-
-            <!-- 作答區 -->
-            <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-medium text-ink">
-              <span>${q.prefix}</span>
-              <div class="inline-flex flex-wrap items-center gap-1.5 min-h-[44px] min-w-[200px] bg-white border-2 border-dashed border-royal/40 rounded-xl px-3 py-1.5">
-                ${selected.length === 0
-                  ? '<span class="text-xs text-inkLight/60">請點擊下方字詞卡片...</span>'
-                  : selected.map((w, idx) => `
-                      <button onclick="removeQuizWord(${q.id}, ${idx})" class="px-2.5 py-1 rounded-lg bg-royal text-white text-sm font-medium hover:bg-crimson transition">
-                        ${w}
-                      </button>
-                    `).join('')
-                }
-              </div>
-              <span>${q.suffix}</span>
-            </div>
-
-            <!-- 字詞選項區 -->
-            <div class="flex flex-wrap gap-2 pt-1">
-              ${remaining.map(w => `
-                <button onclick="addQuizWord(${q.id}, '${w.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl bg-white border border-gold text-ink text-sm font-medium shadow-sm hover:bg-gold/20 transition">
-                  ${w}
-                </button>
-              `).join('')}
-            </div>
-
-            <!-- 按鈕與回饋區 -->
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gold/20">
-              <button onclick="checkQuiz(${q.id})" class="px-4 py-2 rounded-xl bg-crimson text-white text-sm font-medium hover:bg-crimson/90 transition shadow-sm">
-                檢查答案
-              </button>
-              <button onclick="resetQuiz(${q.id})" class="px-4 py-2 rounded-xl bg-white border border-gold/40 text-ink text-sm font-medium hover:bg-parchmentDark transition">
-                重新排列
-              </button>
-              <div id="quiz-feedback-${q.id}" class="text-sm font-medium ml-2"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addQuizWord(quizId, word) {
-      quizUserAnswers[quizId].push(word);
-      renderQuizzes();
-    }
-
-    function removeQuizWord(quizId, index) {
-      quizUserAnswers[quizId].splice(index, 1);
-      renderQuizzes();
-    }
-
-    function resetQuiz(quizId) {
-      quizUserAnswers[quizId] = [];
-      renderQuizzes();
-    }
-
-    function toggleQuizHint(quizId) {
-      const hint = document.getElementById(`quiz-hint-${quizId}`);
-      hint.classList.toggle('hidden');
-    }
-
-    function checkQuiz(quizId) {
-      const q = quizData.find(item => item.id === quizId);
-      const user = quizUserAnswers[quizId];
-      const fb = document.getElementById(`quiz-feedback-${quizId}`);
-
-      if (user.length < q.answer.length) {
-        fb.className = 'text-sm font-medium ml-2 text-amber-700';
-        fb.textContent = '尚未排完所有單字喔！';
-        return;
-      }
-
-      const isCorrect = q.answer.every((val, idx) => val === user[idx]);
-      if (isCorrect) {
-        solvedQuizzes.add(quizId);
-        updateProgress();
-        fb.className = 'text-sm font-bold ml-2 text-emerald-700';
-        fb.innerHTML = `✅ 答對了！ <button onclick="speakText('${q.fullSentence.replace(/'/g, "\\'")}')" class="ml-2 underline text-royal">▶ 朗讀句子</button>`;
-        showToast('太棒了！句子重組正確！');
-      } else {
-        fb.className = 'text-sm font-bold ml-2 text-rose-700';
-        fb.textContent = '❌ 順序還不太對喔，可以點「重新排列」再試一次！';
-      }
-    }
-  </script>
+// Init
+renderArticle();
+renderVocab('all');
+renderQuiz();
+</script>
 </body>
 </html>
